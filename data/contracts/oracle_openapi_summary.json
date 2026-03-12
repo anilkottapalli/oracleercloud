@@ -1,0 +1,15 @@
+{
+  "source_title": "REST API for Oracle Fusion Cloud Financials",
+  "source_version": "2025.08.20",
+  "path_count": 1343,
+  "endpoint_count": 2162,
+  "catalog_seed_count": 492,
+  "schema_registry_count": 1231,
+  "modules_indexed": [
+    "AP",
+    "CM",
+    "FA",
+    "GL",
+    "PO"
+  ]
+}

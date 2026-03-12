@@ -1,0 +1,1335 @@
+[
+  {
+    "id": "CM-001",
+    "module": "CM",
+    "question": "What is the current balance for bank account PAYROLL_ACCOUNT?",
+    "intent_id": "bank_balance_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_BANK_BALANCE_LOOKUP"
+  },
+  {
+    "id": "CM-002",
+    "module": "CM",
+    "question": "Show unreconciled statement lines for PAYROLL_ACCOUNT in last month.",
+    "intent_id": "unreconciled_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-003",
+    "module": "CM",
+    "question": "Which transactions were reconciled in last month?",
+    "intent_id": "reconciliation_activity_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "CM-004",
+    "module": "CM",
+    "question": "Show bank statement lines imported in last month for PAYROLL_ACCOUNT.",
+    "intent_id": "imported_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_IMPORTED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-005",
+    "module": "CM",
+    "question": "Which payments are still unreconciled for PAYROLL_ACCOUNT?",
+    "intent_id": "unreconciled_payment_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_PAYMENT_LOOKUP"
+  },
+  {
+    "id": "CM-006",
+    "module": "CM",
+    "question": "Show cash position by bank account for last month.",
+    "intent_id": "cash_position_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_CASH_POSITION_SUMMARY"
+  },
+  {
+    "id": "CM-007",
+    "module": "CM",
+    "question": "Show reconciliation exceptions for PAYROLL_ACCOUNT.",
+    "intent_id": "reconciliation_exception_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "CM-008",
+    "module": "CM",
+    "question": "What unmatched statement lines are older than 15 days for PAYROLL_ACCOUNT?",
+    "intent_id": "aged_unmatched_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "days"
+    ],
+    "expected_plan_family": "CM_AGED_UNMATCHED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-009",
+    "module": "CM",
+    "question": "Show external cash transactions recorded in last month.",
+    "intent_id": "external_transaction_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_EXTERNAL_TRANSACTION_LOOKUP"
+  },
+  {
+    "id": "CM-010",
+    "module": "CM",
+    "question": "Which bank statement imports failed in last month?",
+    "intent_id": "statement_import_failure_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_STATEMENT_IMPORT_FAILURE_LOOKUP"
+  },
+  {
+    "id": "CM-011",
+    "module": "CM",
+    "question": "Show reconciled versus unreconciled totals for PAYROLL_ACCOUNT in last month.",
+    "intent_id": "reconciliation_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_SUMMARY"
+  },
+  {
+    "id": "CM-012",
+    "module": "CM",
+    "question": "What cash transactions are pending reconciliation in last month?",
+    "intent_id": "pending_reconciliation_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_PENDING_RECONCILIATION_LOOKUP"
+  },
+  {
+    "id": "CM-013",
+    "module": "CM",
+    "question": "Show bank statement lines for PAYROLL_ACCOUNT on 2026-03-10.",
+    "intent_id": "statement_line_date_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "date"
+    ],
+    "expected_plan_family": "CM_STATEMENT_LINE_DATE_LOOKUP"
+  },
+  {
+    "id": "CM-014",
+    "module": "CM",
+    "question": "Which bank accounts have negative available balances in last month?",
+    "intent_id": "negative_balance_exception",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_NEGATIVE_BALANCE_EXCEPTION"
+  },
+  {
+    "id": "CM-015",
+    "module": "CM",
+    "question": "Which bank accounts had no statement activity in last month?",
+    "intent_id": "inactive_bank_account_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_INACTIVE_BANK_ACCOUNT_LOOKUP"
+  },
+  {
+    "id": "CM-016",
+    "module": "CM",
+    "question": "What is the current balance for bank account EURO_COLLECTION?",
+    "intent_id": "bank_balance_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_BANK_BALANCE_LOOKUP"
+  },
+  {
+    "id": "CM-017",
+    "module": "CM",
+    "question": "Show unreconciled statement lines for EURO_COLLECTION in Q1 FY26.",
+    "intent_id": "unreconciled_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-018",
+    "module": "CM",
+    "question": "Which transactions were reconciled in Q1 FY26?",
+    "intent_id": "reconciliation_activity_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "CM-019",
+    "module": "CM",
+    "question": "Show bank statement lines imported in Q1 FY26 for EURO_COLLECTION.",
+    "intent_id": "imported_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_IMPORTED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-020",
+    "module": "CM",
+    "question": "Which payments are still unreconciled for EURO_COLLECTION?",
+    "intent_id": "unreconciled_payment_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_PAYMENT_LOOKUP"
+  },
+  {
+    "id": "CM-021",
+    "module": "CM",
+    "question": "Show cash position by bank account for Q1 FY26.",
+    "intent_id": "cash_position_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_CASH_POSITION_SUMMARY"
+  },
+  {
+    "id": "CM-022",
+    "module": "CM",
+    "question": "Show reconciliation exceptions for EURO_COLLECTION.",
+    "intent_id": "reconciliation_exception_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "CM-023",
+    "module": "CM",
+    "question": "What unmatched statement lines are older than 30 days for EURO_COLLECTION?",
+    "intent_id": "aged_unmatched_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "days"
+    ],
+    "expected_plan_family": "CM_AGED_UNMATCHED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-024",
+    "module": "CM",
+    "question": "Show external cash transactions recorded in Q1 FY26.",
+    "intent_id": "external_transaction_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_EXTERNAL_TRANSACTION_LOOKUP"
+  },
+  {
+    "id": "CM-025",
+    "module": "CM",
+    "question": "Which bank statement imports failed in Q1 FY26?",
+    "intent_id": "statement_import_failure_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_STATEMENT_IMPORT_FAILURE_LOOKUP"
+  },
+  {
+    "id": "CM-026",
+    "module": "CM",
+    "question": "Show reconciled versus unreconciled totals for EURO_COLLECTION in Q1 FY26.",
+    "intent_id": "reconciliation_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_SUMMARY"
+  },
+  {
+    "id": "CM-027",
+    "module": "CM",
+    "question": "What cash transactions are pending reconciliation in Q1 FY26?",
+    "intent_id": "pending_reconciliation_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_PENDING_RECONCILIATION_LOOKUP"
+  },
+  {
+    "id": "CM-028",
+    "module": "CM",
+    "question": "Show bank statement lines for EURO_COLLECTION on 2026-03-01.",
+    "intent_id": "statement_line_date_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "date"
+    ],
+    "expected_plan_family": "CM_STATEMENT_LINE_DATE_LOOKUP"
+  },
+  {
+    "id": "CM-029",
+    "module": "CM",
+    "question": "Which bank accounts have negative available balances in Q1 FY26?",
+    "intent_id": "negative_balance_exception",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_NEGATIVE_BALANCE_EXCEPTION"
+  },
+  {
+    "id": "CM-030",
+    "module": "CM",
+    "question": "Which bank accounts had no statement activity in Q1 FY26?",
+    "intent_id": "inactive_bank_account_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_INACTIVE_BANK_ACCOUNT_LOOKUP"
+  },
+  {
+    "id": "CM-031",
+    "module": "CM",
+    "question": "What is the current balance for bank account USD_SWEEP?",
+    "intent_id": "bank_balance_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_BANK_BALANCE_LOOKUP"
+  },
+  {
+    "id": "CM-032",
+    "module": "CM",
+    "question": "Show unreconciled statement lines for USD_SWEEP in March 2026.",
+    "intent_id": "unreconciled_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-033",
+    "module": "CM",
+    "question": "Which transactions were reconciled in March 2026?",
+    "intent_id": "reconciliation_activity_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "CM-034",
+    "module": "CM",
+    "question": "Show bank statement lines imported in March 2026 for USD_SWEEP.",
+    "intent_id": "imported_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_IMPORTED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-035",
+    "module": "CM",
+    "question": "Which payments are still unreconciled for USD_SWEEP?",
+    "intent_id": "unreconciled_payment_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_PAYMENT_LOOKUP"
+  },
+  {
+    "id": "CM-036",
+    "module": "CM",
+    "question": "Show cash position by bank account for March 2026.",
+    "intent_id": "cash_position_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_CASH_POSITION_SUMMARY"
+  },
+  {
+    "id": "CM-037",
+    "module": "CM",
+    "question": "Show reconciliation exceptions for USD_SWEEP.",
+    "intent_id": "reconciliation_exception_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "CM-038",
+    "module": "CM",
+    "question": "What unmatched statement lines are older than 5 days for USD_SWEEP?",
+    "intent_id": "aged_unmatched_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "days"
+    ],
+    "expected_plan_family": "CM_AGED_UNMATCHED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-039",
+    "module": "CM",
+    "question": "Show external cash transactions recorded in March 2026.",
+    "intent_id": "external_transaction_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_EXTERNAL_TRANSACTION_LOOKUP"
+  },
+  {
+    "id": "CM-040",
+    "module": "CM",
+    "question": "Which bank statement imports failed in March 2026?",
+    "intent_id": "statement_import_failure_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_STATEMENT_IMPORT_FAILURE_LOOKUP"
+  },
+  {
+    "id": "CM-041",
+    "module": "CM",
+    "question": "Show reconciled versus unreconciled totals for USD_SWEEP in March 2026.",
+    "intent_id": "reconciliation_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_SUMMARY"
+  },
+  {
+    "id": "CM-042",
+    "module": "CM",
+    "question": "What cash transactions are pending reconciliation in March 2026?",
+    "intent_id": "pending_reconciliation_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_PENDING_RECONCILIATION_LOOKUP"
+  },
+  {
+    "id": "CM-043",
+    "module": "CM",
+    "question": "Show bank statement lines for USD_SWEEP on 2026-03-05.",
+    "intent_id": "statement_line_date_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "date"
+    ],
+    "expected_plan_family": "CM_STATEMENT_LINE_DATE_LOOKUP"
+  },
+  {
+    "id": "CM-044",
+    "module": "CM",
+    "question": "Which bank accounts have negative available balances in March 2026?",
+    "intent_id": "negative_balance_exception",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_NEGATIVE_BALANCE_EXCEPTION"
+  },
+  {
+    "id": "CM-045",
+    "module": "CM",
+    "question": "Which bank accounts had no statement activity in March 2026?",
+    "intent_id": "inactive_bank_account_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_INACTIVE_BANK_ACCOUNT_LOOKUP"
+  },
+  {
+    "id": "CM-046",
+    "module": "CM",
+    "question": "What is the current balance for bank account MAIN_OPERATING?",
+    "intent_id": "bank_balance_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_BANK_BALANCE_LOOKUP"
+  },
+  {
+    "id": "CM-047",
+    "module": "CM",
+    "question": "Show unreconciled statement lines for MAIN_OPERATING in this week.",
+    "intent_id": "unreconciled_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-048",
+    "module": "CM",
+    "question": "Which transactions were reconciled in this week?",
+    "intent_id": "reconciliation_activity_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "CM-049",
+    "module": "CM",
+    "question": "Show bank statement lines imported in this week for MAIN_OPERATING.",
+    "intent_id": "imported_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_IMPORTED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-050",
+    "module": "CM",
+    "question": "Which payments are still unreconciled for MAIN_OPERATING?",
+    "intent_id": "unreconciled_payment_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_PAYMENT_LOOKUP"
+  },
+  {
+    "id": "CM-051",
+    "module": "CM",
+    "question": "Show cash position by bank account for this week.",
+    "intent_id": "cash_position_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_CASH_POSITION_SUMMARY"
+  },
+  {
+    "id": "CM-052",
+    "module": "CM",
+    "question": "Show reconciliation exceptions for MAIN_OPERATING.",
+    "intent_id": "reconciliation_exception_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "CM-053",
+    "module": "CM",
+    "question": "What unmatched statement lines are older than 7 days for MAIN_OPERATING?",
+    "intent_id": "aged_unmatched_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "days"
+    ],
+    "expected_plan_family": "CM_AGED_UNMATCHED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-054",
+    "module": "CM",
+    "question": "Show external cash transactions recorded in this week.",
+    "intent_id": "external_transaction_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_EXTERNAL_TRANSACTION_LOOKUP"
+  },
+  {
+    "id": "CM-055",
+    "module": "CM",
+    "question": "Which bank statement imports failed in this week?",
+    "intent_id": "statement_import_failure_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_STATEMENT_IMPORT_FAILURE_LOOKUP"
+  },
+  {
+    "id": "CM-056",
+    "module": "CM",
+    "question": "Show reconciled versus unreconciled totals for MAIN_OPERATING in this week.",
+    "intent_id": "reconciliation_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_SUMMARY"
+  },
+  {
+    "id": "CM-057",
+    "module": "CM",
+    "question": "What cash transactions are pending reconciliation in this week?",
+    "intent_id": "pending_reconciliation_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_PENDING_RECONCILIATION_LOOKUP"
+  },
+  {
+    "id": "CM-058",
+    "module": "CM",
+    "question": "Show bank statement lines for MAIN_OPERATING on 2026-02-28.",
+    "intent_id": "statement_line_date_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "date"
+    ],
+    "expected_plan_family": "CM_STATEMENT_LINE_DATE_LOOKUP"
+  },
+  {
+    "id": "CM-059",
+    "module": "CM",
+    "question": "Which bank accounts have negative available balances in this week?",
+    "intent_id": "negative_balance_exception",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_NEGATIVE_BALANCE_EXCEPTION"
+  },
+  {
+    "id": "CM-060",
+    "module": "CM",
+    "question": "Which bank accounts had no statement activity in this week?",
+    "intent_id": "inactive_bank_account_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_INACTIVE_BANK_ACCOUNT_LOOKUP"
+  },
+  {
+    "id": "CM-061",
+    "module": "CM",
+    "question": "What is the current balance for bank account CANADA_DISBURSEMENT?",
+    "intent_id": "bank_balance_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_BANK_BALANCE_LOOKUP"
+  },
+  {
+    "id": "CM-062",
+    "module": "CM",
+    "question": "Show unreconciled statement lines for CANADA_DISBURSEMENT in this month.",
+    "intent_id": "unreconciled_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-063",
+    "module": "CM",
+    "question": "Which transactions were reconciled in this month?",
+    "intent_id": "reconciliation_activity_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "CM-064",
+    "module": "CM",
+    "question": "Show bank statement lines imported in this month for CANADA_DISBURSEMENT.",
+    "intent_id": "imported_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_IMPORTED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-065",
+    "module": "CM",
+    "question": "Which payments are still unreconciled for CANADA_DISBURSEMENT?",
+    "intent_id": "unreconciled_payment_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_PAYMENT_LOOKUP"
+  },
+  {
+    "id": "CM-066",
+    "module": "CM",
+    "question": "Show cash position by bank account for this month.",
+    "intent_id": "cash_position_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_CASH_POSITION_SUMMARY"
+  },
+  {
+    "id": "CM-067",
+    "module": "CM",
+    "question": "Show reconciliation exceptions for CANADA_DISBURSEMENT.",
+    "intent_id": "reconciliation_exception_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "CM-068",
+    "module": "CM",
+    "question": "What unmatched statement lines are older than 10 days for CANADA_DISBURSEMENT?",
+    "intent_id": "aged_unmatched_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "days"
+    ],
+    "expected_plan_family": "CM_AGED_UNMATCHED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-069",
+    "module": "CM",
+    "question": "Show external cash transactions recorded in this month.",
+    "intent_id": "external_transaction_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_EXTERNAL_TRANSACTION_LOOKUP"
+  },
+  {
+    "id": "CM-070",
+    "module": "CM",
+    "question": "Which bank statement imports failed in this month?",
+    "intent_id": "statement_import_failure_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_STATEMENT_IMPORT_FAILURE_LOOKUP"
+  },
+  {
+    "id": "CM-071",
+    "module": "CM",
+    "question": "Show reconciled versus unreconciled totals for CANADA_DISBURSEMENT in this month.",
+    "intent_id": "reconciliation_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_SUMMARY"
+  },
+  {
+    "id": "CM-072",
+    "module": "CM",
+    "question": "What cash transactions are pending reconciliation in this month?",
+    "intent_id": "pending_reconciliation_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_PENDING_RECONCILIATION_LOOKUP"
+  },
+  {
+    "id": "CM-073",
+    "module": "CM",
+    "question": "Show bank statement lines for CANADA_DISBURSEMENT on 2026-01-31.",
+    "intent_id": "statement_line_date_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "date"
+    ],
+    "expected_plan_family": "CM_STATEMENT_LINE_DATE_LOOKUP"
+  },
+  {
+    "id": "CM-074",
+    "module": "CM",
+    "question": "Which bank accounts have negative available balances in this month?",
+    "intent_id": "negative_balance_exception",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_NEGATIVE_BALANCE_EXCEPTION"
+  },
+  {
+    "id": "CM-075",
+    "module": "CM",
+    "question": "Which bank accounts had no statement activity in this month?",
+    "intent_id": "inactive_bank_account_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_INACTIVE_BANK_ACCOUNT_LOOKUP"
+  },
+  {
+    "id": "CM-076",
+    "module": "CM",
+    "question": "What is the current balance for bank account PAYROLL_ACCOUNT?",
+    "intent_id": "bank_balance_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_BANK_BALANCE_LOOKUP"
+  },
+  {
+    "id": "CM-077",
+    "module": "CM",
+    "question": "Show unreconciled statement lines for PAYROLL_ACCOUNT in last month.",
+    "intent_id": "unreconciled_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-078",
+    "module": "CM",
+    "question": "Which transactions were reconciled in last month?",
+    "intent_id": "reconciliation_activity_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "CM-079",
+    "module": "CM",
+    "question": "Show bank statement lines imported in last month for PAYROLL_ACCOUNT.",
+    "intent_id": "imported_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_IMPORTED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-080",
+    "module": "CM",
+    "question": "Which payments are still unreconciled for PAYROLL_ACCOUNT?",
+    "intent_id": "unreconciled_payment_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_PAYMENT_LOOKUP"
+  },
+  {
+    "id": "CM-081",
+    "module": "CM",
+    "question": "Show cash position by bank account for last month.",
+    "intent_id": "cash_position_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_CASH_POSITION_SUMMARY"
+  },
+  {
+    "id": "CM-082",
+    "module": "CM",
+    "question": "Show reconciliation exceptions for PAYROLL_ACCOUNT.",
+    "intent_id": "reconciliation_exception_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "CM-083",
+    "module": "CM",
+    "question": "What unmatched statement lines are older than 15 days for PAYROLL_ACCOUNT?",
+    "intent_id": "aged_unmatched_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "days"
+    ],
+    "expected_plan_family": "CM_AGED_UNMATCHED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-084",
+    "module": "CM",
+    "question": "Show external cash transactions recorded in last month.",
+    "intent_id": "external_transaction_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_EXTERNAL_TRANSACTION_LOOKUP"
+  },
+  {
+    "id": "CM-085",
+    "module": "CM",
+    "question": "Which bank statement imports failed in last month?",
+    "intent_id": "statement_import_failure_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_STATEMENT_IMPORT_FAILURE_LOOKUP"
+  },
+  {
+    "id": "CM-086",
+    "module": "CM",
+    "question": "Show reconciled versus unreconciled totals for PAYROLL_ACCOUNT in last month.",
+    "intent_id": "reconciliation_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_SUMMARY"
+  },
+  {
+    "id": "CM-087",
+    "module": "CM",
+    "question": "What cash transactions are pending reconciliation in last month?",
+    "intent_id": "pending_reconciliation_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_PENDING_RECONCILIATION_LOOKUP"
+  },
+  {
+    "id": "CM-088",
+    "module": "CM",
+    "question": "Show bank statement lines for PAYROLL_ACCOUNT on 2026-03-10.",
+    "intent_id": "statement_line_date_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "date"
+    ],
+    "expected_plan_family": "CM_STATEMENT_LINE_DATE_LOOKUP"
+  },
+  {
+    "id": "CM-089",
+    "module": "CM",
+    "question": "Which bank accounts have negative available balances in last month?",
+    "intent_id": "negative_balance_exception",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_NEGATIVE_BALANCE_EXCEPTION"
+  },
+  {
+    "id": "CM-090",
+    "module": "CM",
+    "question": "Which bank accounts had no statement activity in last month?",
+    "intent_id": "inactive_bank_account_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_INACTIVE_BANK_ACCOUNT_LOOKUP"
+  },
+  {
+    "id": "CM-091",
+    "module": "CM",
+    "question": "What is the current balance for bank account EURO_COLLECTION?",
+    "intent_id": "bank_balance_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_BANK_BALANCE_LOOKUP"
+  },
+  {
+    "id": "CM-092",
+    "module": "CM",
+    "question": "Show unreconciled statement lines for EURO_COLLECTION in Q1 FY26.",
+    "intent_id": "unreconciled_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-093",
+    "module": "CM",
+    "question": "Which transactions were reconciled in Q1 FY26?",
+    "intent_id": "reconciliation_activity_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "CM-094",
+    "module": "CM",
+    "question": "Show bank statement lines imported in Q1 FY26 for EURO_COLLECTION.",
+    "intent_id": "imported_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_IMPORTED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-095",
+    "module": "CM",
+    "question": "Which payments are still unreconciled for EURO_COLLECTION?",
+    "intent_id": "unreconciled_payment_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_UNRECONCILED_PAYMENT_LOOKUP"
+  },
+  {
+    "id": "CM-096",
+    "module": "CM",
+    "question": "Show cash position by bank account for Q1 FY26.",
+    "intent_id": "cash_position_summary",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_CASH_POSITION_SUMMARY"
+  },
+  {
+    "id": "CM-097",
+    "module": "CM",
+    "question": "Show reconciliation exceptions for EURO_COLLECTION.",
+    "intent_id": "reconciliation_exception_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account"
+    ],
+    "expected_plan_family": "CM_RECONCILIATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "CM-098",
+    "module": "CM",
+    "question": "What unmatched statement lines are older than 30 days for EURO_COLLECTION?",
+    "intent_id": "aged_unmatched_statement_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "bank_account",
+      "days"
+    ],
+    "expected_plan_family": "CM_AGED_UNMATCHED_STATEMENT_LOOKUP"
+  },
+  {
+    "id": "CM-099",
+    "module": "CM",
+    "question": "Show external cash transactions recorded in Q1 FY26.",
+    "intent_id": "external_transaction_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_EXTERNAL_TRANSACTION_LOOKUP"
+  },
+  {
+    "id": "CM-100",
+    "module": "CM",
+    "question": "Which bank statement imports failed in Q1 FY26?",
+    "intent_id": "statement_import_failure_lookup",
+    "business_object": "Cash Management Bank Account or Statement",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "CM_STATEMENT_IMPORT_FAILURE_LOOKUP"
+  }
+]

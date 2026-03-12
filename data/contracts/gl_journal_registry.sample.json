@@ -1,0 +1,21 @@
+[
+  {
+    "plan_id": "GL_JOURNAL_BATCH_001",
+    "intent_id": "gl_journal_by_period_and_source_lookup",
+    "module": "GL",
+    "endpoint": "/fscmRestApi/resources/latest/journalBatches",
+    "required_entities": [
+      "period_name"
+    ],
+    "optional_entities": [
+      "journal_source",
+      "ledger_name"
+    ],
+    "notes": "Populate tenant-specific queryable field names before enabling execution.",
+    "expected_query_fields": {
+      "period_name": "TO_BE_VALIDATED",
+      "journal_source": "TO_BE_VALIDATED",
+      "ledger_name": "TO_BE_VALIDATED"
+    }
+  }
+]

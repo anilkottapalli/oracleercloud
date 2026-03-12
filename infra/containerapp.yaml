@@ -1,0 +1,34 @@
+properties:
+  environmentId: /subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.App/managedEnvironments/<environment-name>
+  configuration:
+    ingress:
+      external: true
+      targetPort: 8000
+      transport: auto
+      allowInsecure: false
+    secrets:
+      - name: connector-api-key
+        value: replace-me
+      - name: oracle-token
+        value: replace-me
+      - name: azure-openai-key
+        value: replace-me
+  template:
+    containers:
+      - name: oracle-erp-agent
+        image: <acr-name>.azurecr.io/oracle-erp-agent:latest
+        env:
+          - name: CONNECTOR_API_KEY
+            secretRef: connector-api-key
+          - name: ORACLE_ERP_BEARER_TOKEN
+            secretRef: oracle-token
+          - name: AZURE_OPENAI_API_KEY
+            secretRef: azure-openai-key
+          - name: QUESTION_LIBRARY_JSON
+            value: ./data/questions/common_questions_library_500.json
+        resources:
+          cpu: 0.5
+          memory: 1Gi
+    scale:
+      minReplicas: 1
+      maxReplicas: 3

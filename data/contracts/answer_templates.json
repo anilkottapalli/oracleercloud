@@ -1,0 +1,59 @@
+{
+  "detail": {
+    "required_fields": [
+      "answer",
+      "module",
+      "intent_id",
+      "plan_id",
+      "resolved_entities",
+      "endpoint_calls",
+      "confidence",
+      "data"
+    ]
+  },
+  "list": {
+    "required_fields": [
+      "answer",
+      "count",
+      "records",
+      "filters_applied"
+    ]
+  },
+  "summary": {
+    "required_fields": [
+      "answer",
+      "measurements",
+      "scope"
+    ]
+  },
+  "exception": {
+    "required_fields": [
+      "answer",
+      "count",
+      "exception_type",
+      "records"
+    ]
+  },
+  "count": {
+    "required_fields": [
+      "answer",
+      "count",
+      "scope"
+    ]
+  },
+  "comparison": {
+    "required_fields": [
+      "answer",
+      "left_scope",
+      "right_scope",
+      "delta"
+    ]
+  },
+  "trend": {
+    "required_fields": [
+      "answer",
+      "time_series",
+      "trend_direction"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "intents": [
+    {
+      "intent_id": "gl_journal_by_period_and_source_lookup",
+      "module": "GL",
+      "plan_id": "GL_JOURNAL_BATCH_001",
+      "required_entities": ["period_name"],
+      "optional_entities": ["journal_source", "ledger_name"],
+      "extractor": "gl_journal"
+    },
+    {
+      "intent_id": "ap_invoice_id_lookup",
+      "module": "AP",
+      "plan_id": "AP_INVOICE_PK_001",
+      "required_entities": ["invoice_id"],
+      "optional_entities": [],
+      "extractor": "invoice_id"
+    },
+    {
+      "intent_id": "po_standard_receipt_id_lookup",
+      "module": "PO",
+      "plan_id": "PO_STANDARD_RECEIPT_PK_001",
+      "required_entities": ["standard_receipt_id"],
+      "optional_entities": [],
+      "extractor": "standard_receipt_id"
+    }
+  ]
+}

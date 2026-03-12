@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "GL-001",
+    "module": "GL",
+    "question": "What is the balance for account 01-000-2210 in last month?",
+    "intent_id": "account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-002",
+    "module": "GL",
+    "question": "Show posted journals for ledger CANADA_PRIMARY in last month.",
+    "intent_id": "journal_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-003",
+    "module": "GL",
+    "question": "Which journals are still unposted in CANADA_PRIMARY?",
+    "intent_id": "unposted_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_UNPOSTED_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-004",
+    "module": "GL",
+    "question": "Show journal batches awaiting approval in CANADA_PRIMARY.",
+    "intent_id": "journal_approval_status",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_APPROVAL_STATUS"
+  },
+  {
+    "id": "GL-005",
+    "module": "GL",
+    "question": "What journals were imported from Assets in last month?",
+    "intent_id": "subledger_import_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SUBLEDGER_IMPORT_LOOKUP"
+  },
+  {
+    "id": "GL-006",
+    "module": "GL",
+    "question": "Show journal lines for batch BATCH-30077.",
+    "intent_id": "journal_line_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "batch"
+    ],
+    "expected_plan_family": "GL_JOURNAL_LINE_LOOKUP"
+  },
+  {
+    "id": "GL-007",
+    "module": "GL",
+    "question": "What is the trial balance for ledger CANADA_PRIMARY in last month?",
+    "intent_id": "trial_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_TRIAL_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-008",
+    "module": "GL",
+    "question": "Show account activity for natural account 6100 in last month.",
+    "intent_id": "account_activity_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "natural_account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "GL-009",
+    "module": "GL",
+    "question": "Which journals were reversed in last month?",
+    "intent_id": "reversal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "GL_REVERSAL_LOOKUP"
+  },
+  {
+    "id": "GL-010",
+    "module": "GL",
+    "question": "Which periods are open, closed, or future-enterable for CANADA_PRIMARY?",
+    "intent_id": "period_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_PERIOD_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-011",
+    "module": "GL",
+    "question": "Show balances by company segment for last month in CANADA_PRIMARY.",
+    "intent_id": "segment_balance_summary",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_SEGMENT_BALANCE_SUMMARY"
+  },
+  {
+    "id": "GL-012",
+    "module": "GL",
+    "question": "Show journals over $100,000 posted in last month.",
+    "intent_id": "high_value_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "amount"
+    ],
+    "expected_plan_family": "GL_HIGH_VALUE_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-013",
+    "module": "GL",
+    "question": "Show journals from source Assets but not Assets in last month.",
+    "intent_id": "source_comparison_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SOURCE_COMPARISON_LOOKUP"
+  },
+  {
+    "id": "GL-014",
+    "module": "GL",
+    "question": "Show balances for all cash accounts in CANADA_PRIMARY for last month.",
+    "intent_id": "cash_account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_CASH_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-015",
+    "module": "GL",
+    "question": "Show manual journals created by Jane Doe in last month.",
+    "intent_id": "journal_by_creator_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "user_name"
+    ],
+    "expected_plan_family": "GL_JOURNAL_BY_CREATOR_LOOKUP"
+  },
+  {
+    "id": "GL-016",
+    "module": "GL",
+    "question": "What is the balance for account 01-450-6100 in Q1 FY26?",
+    "intent_id": "account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-017",
+    "module": "GL",
+    "question": "Show posted journals for ledger VISION_OPERATIONS in Q1 FY26.",
+    "intent_id": "journal_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-018",
+    "module": "GL",
+    "question": "Which journals are still unposted in VISION_OPERATIONS?",
+    "intent_id": "unposted_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_UNPOSTED_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-019",
+    "module": "GL",
+    "question": "Show journal batches awaiting approval in VISION_OPERATIONS.",
+    "intent_id": "journal_approval_status",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_APPROVAL_STATUS"
+  },
+  {
+    "id": "GL-020",
+    "module": "GL",
+    "question": "What journals were imported from Spreadsheet in Q1 FY26?",
+    "intent_id": "subledger_import_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SUBLEDGER_IMPORT_LOOKUP"
+  },
+  {
+    "id": "GL-021",
+    "module": "GL",
+    "question": "Show journal lines for batch BATCH-10045.",
+    "intent_id": "journal_line_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "batch"
+    ],
+    "expected_plan_family": "GL_JOURNAL_LINE_LOOKUP"
+  },
+  {
+    "id": "GL-022",
+    "module": "GL",
+    "question": "What is the trial balance for ledger VISION_OPERATIONS in Q1 FY26?",
+    "intent_id": "trial_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_TRIAL_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-023",
+    "module": "GL",
+    "question": "Show account activity for natural account 2210 in Q1 FY26.",
+    "intent_id": "account_activity_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "natural_account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "GL-024",
+    "module": "GL",
+    "question": "Which journals were reversed in Q1 FY26?",
+    "intent_id": "reversal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "GL_REVERSAL_LOOKUP"
+  },
+  {
+    "id": "GL-025",
+    "module": "GL",
+    "question": "Which periods are open, closed, or future-enterable for VISION_OPERATIONS?",
+    "intent_id": "period_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_PERIOD_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-026",
+    "module": "GL",
+    "question": "Show balances by company segment for Q1 FY26 in VISION_OPERATIONS.",
+    "intent_id": "segment_balance_summary",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_SEGMENT_BALANCE_SUMMARY"
+  },
+  {
+    "id": "GL-027",
+    "module": "GL",
+    "question": "Show journals over $250,000 posted in Q1 FY26.",
+    "intent_id": "high_value_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "amount"
+    ],
+    "expected_plan_family": "GL_HIGH_VALUE_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-028",
+    "module": "GL",
+    "question": "Show journals from source Spreadsheet but not Spreadsheet in Q1 FY26.",
+    "intent_id": "source_comparison_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SOURCE_COMPARISON_LOOKUP"
+  },
+  {
+    "id": "GL-029",
+    "module": "GL",
+    "question": "Show balances for all cash accounts in VISION_OPERATIONS for Q1 FY26.",
+    "intent_id": "cash_account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_CASH_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-030",
+    "module": "GL",
+    "question": "Show manual journals created by Priya Patel in Q1 FY26.",
+    "intent_id": "journal_by_creator_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "user_name"
+    ],
+    "expected_plan_family": "GL_JOURNAL_BY_CREATOR_LOOKUP"
+  },
+  {
+    "id": "GL-031",
+    "module": "GL",
+    "question": "What is the balance for account 02-300-1200 in March 2026?",
+    "intent_id": "account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-032",
+    "module": "GL",
+    "question": "Show posted journals for ledger EMEA_LEDGER in March 2026.",
+    "intent_id": "journal_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-033",
+    "module": "GL",
+    "question": "Which journals are still unposted in EMEA_LEDGER?",
+    "intent_id": "unposted_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_UNPOSTED_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-034",
+    "module": "GL",
+    "question": "Show journal batches awaiting approval in EMEA_LEDGER.",
+    "intent_id": "journal_approval_status",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_APPROVAL_STATUS"
+  },
+  {
+    "id": "GL-035",
+    "module": "GL",
+    "question": "What journals were imported from Manual in March 2026?",
+    "intent_id": "subledger_import_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SUBLEDGER_IMPORT_LOOKUP"
+  },
+  {
+    "id": "GL-036",
+    "module": "GL",
+    "question": "Show journal lines for batch BATCH-10046.",
+    "intent_id": "journal_line_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "batch"
+    ],
+    "expected_plan_family": "GL_JOURNAL_LINE_LOOKUP"
+  },
+  {
+    "id": "GL-037",
+    "module": "GL",
+    "question": "What is the trial balance for ledger EMEA_LEDGER in March 2026?",
+    "intent_id": "trial_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_TRIAL_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-038",
+    "module": "GL",
+    "question": "Show account activity for natural account 4999 in March 2026.",
+    "intent_id": "account_activity_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "natural_account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "GL-039",
+    "module": "GL",
+    "question": "Which journals were reversed in March 2026?",
+    "intent_id": "reversal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "GL_REVERSAL_LOOKUP"
+  },
+  {
+    "id": "GL-040",
+    "module": "GL",
+    "question": "Which periods are open, closed, or future-enterable for EMEA_LEDGER?",
+    "intent_id": "period_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_PERIOD_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-041",
+    "module": "GL",
+    "question": "Show balances by company segment for March 2026 in EMEA_LEDGER.",
+    "intent_id": "segment_balance_summary",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_SEGMENT_BALANCE_SUMMARY"
+  },
+  {
+    "id": "GL-042",
+    "module": "GL",
+    "question": "Show journals over $10,000 posted in March 2026.",
+    "intent_id": "high_value_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "amount"
+    ],
+    "expected_plan_family": "GL_HIGH_VALUE_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-043",
+    "module": "GL",
+    "question": "Show journals from source Manual but not Manual in March 2026.",
+    "intent_id": "source_comparison_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SOURCE_COMPARISON_LOOKUP"
+  },
+  {
+    "id": "GL-044",
+    "module": "GL",
+    "question": "Show balances for all cash accounts in EMEA_LEDGER for March 2026.",
+    "intent_id": "cash_account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_CASH_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-045",
+    "module": "GL",
+    "question": "Show manual journals created by Anil Kottapalli in March 2026.",
+    "intent_id": "journal_by_creator_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "user_name"
+    ],
+    "expected_plan_family": "GL_JOURNAL_BY_CREATOR_LOOKUP"
+  },
+  {
+    "id": "GL-046",
+    "module": "GL",
+    "question": "What is the balance for account 99-100-1000 in this week?",
+    "intent_id": "account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-047",
+    "module": "GL",
+    "question": "Show posted journals for ledger CORP_LEDGER in this week.",
+    "intent_id": "journal_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-048",
+    "module": "GL",
+    "question": "Which journals are still unposted in CORP_LEDGER?",
+    "intent_id": "unposted_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_UNPOSTED_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-049",
+    "module": "GL",
+    "question": "Show journal batches awaiting approval in CORP_LEDGER.",
+    "intent_id": "journal_approval_status",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_APPROVAL_STATUS"
+  },
+  {
+    "id": "GL-050",
+    "module": "GL",
+    "question": "What journals were imported from Payables in this week?",
+    "intent_id": "subledger_import_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SUBLEDGER_IMPORT_LOOKUP"
+  },
+  {
+    "id": "GL-051",
+    "module": "GL",
+    "question": "Show journal lines for batch BATCH-10047.",
+    "intent_id": "journal_line_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "batch"
+    ],
+    "expected_plan_family": "GL_JOURNAL_LINE_LOOKUP"
+  },
+  {
+    "id": "GL-052",
+    "module": "GL",
+    "question": "What is the trial balance for ledger CORP_LEDGER in this week?",
+    "intent_id": "trial_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_TRIAL_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-053",
+    "module": "GL",
+    "question": "Show account activity for natural account 1200 in this week.",
+    "intent_id": "account_activity_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "natural_account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "GL-054",
+    "module": "GL",
+    "question": "Which journals were reversed in this week?",
+    "intent_id": "reversal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "GL_REVERSAL_LOOKUP"
+  },
+  {
+    "id": "GL-055",
+    "module": "GL",
+    "question": "Which periods are open, closed, or future-enterable for CORP_LEDGER?",
+    "intent_id": "period_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_PERIOD_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-056",
+    "module": "GL",
+    "question": "Show balances by company segment for this week in CORP_LEDGER.",
+    "intent_id": "segment_balance_summary",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_SEGMENT_BALANCE_SUMMARY"
+  },
+  {
+    "id": "GL-057",
+    "module": "GL",
+    "question": "Show journals over $25,000 posted in this week.",
+    "intent_id": "high_value_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "amount"
+    ],
+    "expected_plan_family": "GL_HIGH_VALUE_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-058",
+    "module": "GL",
+    "question": "Show journals from source Payables but not Payables in this week.",
+    "intent_id": "source_comparison_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SOURCE_COMPARISON_LOOKUP"
+  },
+  {
+    "id": "GL-059",
+    "module": "GL",
+    "question": "Show balances for all cash accounts in CORP_LEDGER for this week.",
+    "intent_id": "cash_account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_CASH_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-060",
+    "module": "GL",
+    "question": "Show manual journals created by Maria Chen in this week.",
+    "intent_id": "journal_by_creator_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "user_name"
+    ],
+    "expected_plan_family": "GL_JOURNAL_BY_CREATOR_LOOKUP"
+  },
+  {
+    "id": "GL-061",
+    "module": "GL",
+    "question": "What is the balance for account 01-200-4999 in this month?",
+    "intent_id": "account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-062",
+    "module": "GL",
+    "question": "Show posted journals for ledger US_PRIMARY in this month.",
+    "intent_id": "journal_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-063",
+    "module": "GL",
+    "question": "Which journals are still unposted in US_PRIMARY?",
+    "intent_id": "unposted_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_UNPOSTED_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-064",
+    "module": "GL",
+    "question": "Show journal batches awaiting approval in US_PRIMARY.",
+    "intent_id": "journal_approval_status",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_APPROVAL_STATUS"
+  },
+  {
+    "id": "GL-065",
+    "module": "GL",
+    "question": "What journals were imported from Receivables in this month?",
+    "intent_id": "subledger_import_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SUBLEDGER_IMPORT_LOOKUP"
+  },
+  {
+    "id": "GL-066",
+    "module": "GL",
+    "question": "Show journal lines for batch BATCH-20010.",
+    "intent_id": "journal_line_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "batch"
+    ],
+    "expected_plan_family": "GL_JOURNAL_LINE_LOOKUP"
+  },
+  {
+    "id": "GL-067",
+    "module": "GL",
+    "question": "What is the trial balance for ledger US_PRIMARY in this month?",
+    "intent_id": "trial_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_TRIAL_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-068",
+    "module": "GL",
+    "question": "Show account activity for natural account 7500 in this month.",
+    "intent_id": "account_activity_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "natural_account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "GL-069",
+    "module": "GL",
+    "question": "Which journals were reversed in this month?",
+    "intent_id": "reversal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "GL_REVERSAL_LOOKUP"
+  },
+  {
+    "id": "GL-070",
+    "module": "GL",
+    "question": "Which periods are open, closed, or future-enterable for US_PRIMARY?",
+    "intent_id": "period_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_PERIOD_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-071",
+    "module": "GL",
+    "question": "Show balances by company segment for this month in US_PRIMARY.",
+    "intent_id": "segment_balance_summary",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_SEGMENT_BALANCE_SUMMARY"
+  },
+  {
+    "id": "GL-072",
+    "module": "GL",
+    "question": "Show journals over $50,000 posted in this month.",
+    "intent_id": "high_value_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "amount"
+    ],
+    "expected_plan_family": "GL_HIGH_VALUE_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-073",
+    "module": "GL",
+    "question": "Show journals from source Receivables but not Receivables in this month.",
+    "intent_id": "source_comparison_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SOURCE_COMPARISON_LOOKUP"
+  },
+  {
+    "id": "GL-074",
+    "module": "GL",
+    "question": "Show balances for all cash accounts in US_PRIMARY for this month.",
+    "intent_id": "cash_account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_CASH_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-075",
+    "module": "GL",
+    "question": "Show manual journals created by John Smith in this month.",
+    "intent_id": "journal_by_creator_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "user_name"
+    ],
+    "expected_plan_family": "GL_JOURNAL_BY_CREATOR_LOOKUP"
+  },
+  {
+    "id": "GL-076",
+    "module": "GL",
+    "question": "What is the balance for account 01-000-2210 in last month?",
+    "intent_id": "account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-077",
+    "module": "GL",
+    "question": "Show posted journals for ledger CANADA_PRIMARY in last month.",
+    "intent_id": "journal_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-078",
+    "module": "GL",
+    "question": "Which journals are still unposted in CANADA_PRIMARY?",
+    "intent_id": "unposted_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_UNPOSTED_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-079",
+    "module": "GL",
+    "question": "Show journal batches awaiting approval in CANADA_PRIMARY.",
+    "intent_id": "journal_approval_status",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_APPROVAL_STATUS"
+  },
+  {
+    "id": "GL-080",
+    "module": "GL",
+    "question": "What journals were imported from Assets in last month?",
+    "intent_id": "subledger_import_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SUBLEDGER_IMPORT_LOOKUP"
+  },
+  {
+    "id": "GL-081",
+    "module": "GL",
+    "question": "Show journal lines for batch BATCH-30077.",
+    "intent_id": "journal_line_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "batch"
+    ],
+    "expected_plan_family": "GL_JOURNAL_LINE_LOOKUP"
+  },
+  {
+    "id": "GL-082",
+    "module": "GL",
+    "question": "What is the trial balance for ledger CANADA_PRIMARY in last month?",
+    "intent_id": "trial_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_TRIAL_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-083",
+    "module": "GL",
+    "question": "Show account activity for natural account 6100 in last month.",
+    "intent_id": "account_activity_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "natural_account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "GL-084",
+    "module": "GL",
+    "question": "Which journals were reversed in last month?",
+    "intent_id": "reversal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "GL_REVERSAL_LOOKUP"
+  },
+  {
+    "id": "GL-085",
+    "module": "GL",
+    "question": "Which periods are open, closed, or future-enterable for CANADA_PRIMARY?",
+    "intent_id": "period_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_PERIOD_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-086",
+    "module": "GL",
+    "question": "Show balances by company segment for last month in CANADA_PRIMARY.",
+    "intent_id": "segment_balance_summary",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_SEGMENT_BALANCE_SUMMARY"
+  },
+  {
+    "id": "GL-087",
+    "module": "GL",
+    "question": "Show journals over $100,000 posted in last month.",
+    "intent_id": "high_value_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "amount"
+    ],
+    "expected_plan_family": "GL_HIGH_VALUE_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-088",
+    "module": "GL",
+    "question": "Show journals from source Assets but not Assets in last month.",
+    "intent_id": "source_comparison_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SOURCE_COMPARISON_LOOKUP"
+  },
+  {
+    "id": "GL-089",
+    "module": "GL",
+    "question": "Show balances for all cash accounts in CANADA_PRIMARY for last month.",
+    "intent_id": "cash_account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_CASH_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-090",
+    "module": "GL",
+    "question": "Show manual journals created by Jane Doe in last month.",
+    "intent_id": "journal_by_creator_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "user_name"
+    ],
+    "expected_plan_family": "GL_JOURNAL_BY_CREATOR_LOOKUP"
+  },
+  {
+    "id": "GL-091",
+    "module": "GL",
+    "question": "What is the balance for account 01-450-6100 in Q1 FY26?",
+    "intent_id": "account_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-092",
+    "module": "GL",
+    "question": "Show posted journals for ledger VISION_OPERATIONS in Q1 FY26.",
+    "intent_id": "journal_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_STATUS_LOOKUP"
+  },
+  {
+    "id": "GL-093",
+    "module": "GL",
+    "question": "Which journals are still unposted in VISION_OPERATIONS?",
+    "intent_id": "unposted_journal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_UNPOSTED_JOURNAL_LOOKUP"
+  },
+  {
+    "id": "GL-094",
+    "module": "GL",
+    "question": "Show journal batches awaiting approval in VISION_OPERATIONS.",
+    "intent_id": "journal_approval_status",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_JOURNAL_APPROVAL_STATUS"
+  },
+  {
+    "id": "GL-095",
+    "module": "GL",
+    "question": "What journals were imported from Spreadsheet in Q1 FY26?",
+    "intent_id": "subledger_import_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "source"
+    ],
+    "expected_plan_family": "GL_SUBLEDGER_IMPORT_LOOKUP"
+  },
+  {
+    "id": "GL-096",
+    "module": "GL",
+    "question": "Show journal lines for batch BATCH-10045.",
+    "intent_id": "journal_line_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "batch"
+    ],
+    "expected_plan_family": "GL_JOURNAL_LINE_LOOKUP"
+  },
+  {
+    "id": "GL-097",
+    "module": "GL",
+    "question": "What is the trial balance for ledger VISION_OPERATIONS in Q1 FY26?",
+    "intent_id": "trial_balance_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "ledger"
+    ],
+    "expected_plan_family": "GL_TRIAL_BALANCE_LOOKUP"
+  },
+  {
+    "id": "GL-098",
+    "module": "GL",
+    "question": "Show account activity for natural account 2210 in Q1 FY26.",
+    "intent_id": "account_activity_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "natural_account"
+    ],
+    "expected_plan_family": "GL_ACCOUNT_ACTIVITY_LOOKUP"
+  },
+  {
+    "id": "GL-099",
+    "module": "GL",
+    "question": "Which journals were reversed in Q1 FY26?",
+    "intent_id": "reversal_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "GL_REVERSAL_LOOKUP"
+  },
+  {
+    "id": "GL-100",
+    "module": "GL",
+    "question": "Which periods are open, closed, or future-enterable for VISION_OPERATIONS?",
+    "intent_id": "period_status_lookup",
+    "business_object": "General Ledger Journal or Balance",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "ledger"
+    ],
+    "expected_plan_family": "GL_PERIOD_STATUS_LOOKUP"
+  }
+]

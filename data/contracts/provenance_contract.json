@@ -1,0 +1,12 @@
+{
+  "required_trace_fields": [
+    "intent_id",
+    "plan_id",
+    "resolved_entities",
+    "defaults_applied",
+    "endpoint_calls",
+    "filters_applied",
+    "confidence",
+    "warnings"
+  ]
+}

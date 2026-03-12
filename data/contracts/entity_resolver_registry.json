@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "modules": {
+    "GL": {
+      "period_patterns": [
+        {
+          "pattern": "^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[- /]?(\\d{2})$",
+          "template": "{month}-{year}"
+        }
+      ],
+      "aliases": {
+        "ledger_name": {
+          "hoopp": "HOOPP Ledger",
+          "hoopp ledger": "HOOPP Ledger",
+          "hoopp gl": "HOOPP Ledger"
+        },
+        "journal_source": {
+          "concur": "SAP Concur",
+          "sap concur": "SAP Concur"
+        }
+      },
+      "ledger_metadata": {
+        "HOOPP Ledger": {
+          "ledger_name": "HOOPP Ledger",
+          "ledger_short_name": "HOOPP",
+          "resolution_source": "configured_alias"
+        }
+      }
+    },
+    "AP": {
+      "aliases": {
+        "supplier_name": {
+          "acme": "ACME Corporation",
+          "acme corp": "ACME Corporation"
+        }
+      }
+    },
+    "PO": {
+      "aliases": {
+        "business_unit": {
+          "us1": "US Business Unit"
+        }
+      }
+    }
+  }
+}

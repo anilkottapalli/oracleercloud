@@ -1,0 +1,9 @@
+{
+  "unsupported_question_families": [
+    "write, update, create, approve, post, or cancel actions unless separate write API is enabled",
+    "questions requiring modules outside GL, AP, CM, FA, and PO in the current registry",
+    "cross-module joins that do not have an explicit approved plan",
+    "requests that require PII or sensitive banking data beyond allowed field whitelist",
+    "questions with no accessible Oracle data in the configured tenant or scope"
+  ]
+}

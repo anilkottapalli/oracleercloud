@@ -1,0 +1,601 @@
+{
+  "version": 1,
+  "plans": [
+    {
+      "plan_id": "GL_JOURNAL_BATCH_001",
+      "intent_id": "gl_journal_by_period_and_source_lookup",
+      "module": "GL",
+      "execution_mode": "diagnostic_first",
+      "path": "/journalBatches",
+      "method": "GET",
+      "operation_id": "getall_journalBatches",
+      "resource": "journalBatches",
+      "tags": [
+        "Journal Batches"
+      ],
+      "supported_query_params": [
+        "expand",
+        "fields",
+        "onlyData",
+        "links",
+        "limit",
+        "offset",
+        "totalResults",
+        "q",
+        "orderBy",
+        "finder"
+      ],
+      "query_params": [
+        {
+          "name": "expand",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implici"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this q"
+        },
+        {
+          "name": "onlyData",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "The resource item payload will be filtered in order to contain only data (no links section, for example)."
+        },
+        {
+          "name": "links",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : &lt;link_relation&gt;<br><br>Example:<br>self,canonical<br>"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0."
+        },
+        {
+          "name": "totalResults",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included.  The default value is \"false\"."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno&gt;=10 and &lt;= 30;Loc!=NY <br><br>Format: ?q=expression1;expression2<br><br>You can use these queryable attributes to filter this collection resource using the q query parameter:<br><ul><li>AccountedPeriodType; string; The accounting period type. A list of accepted values is available in the GL_PE"
+        },
+        {
+          "name": "orderBy",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter orders a resource collection based on the specified fields.  The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\".  Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\".  For example, ?orderBy=field1:asc,field2:desc"
+        },
+        {
+          "name": "finder",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Used as a predefined finder to search the collection.<br><br>Format: ?finder=&lt;finderName&gt;;&lt;variableName&gt;=&lt;variableValue&gt;,&lt;variableName2&gt;=&lt;variableValue2&gt;<br><br>The following are the available finder names and corresponding finder variables:<br><br><ul><li>JournalsFinder: Finds one or more journal batches that match the specified search criteria.<br>Finder Variables: <ul><li>AccountingPeriod; string; The accounting period of the batch.</li><li>BatchName; string; The"
+        }
+      ],
+      "queryable_fields": [
+        "AccountedPeriodType"
+      ],
+      "finders": [
+        {
+          "name": "JournalsFinder",
+          "variables": [
+            "AccountingPeriod",
+            "BatchName"
+          ]
+        }
+      ],
+      "query_capabilities": {
+        "supports_q": true,
+        "supports_fields": true,
+        "supports_expand": true,
+        "supports_onlyData": true,
+        "supports_finder": true
+      },
+      "response_schema_refs": [
+        "#/components/headers/Metadata-Context",
+        "#/components/headers/REST-Framework-Version",
+        "#/components/schemas/journalBatches"
+      ],
+      "response_fields": [
+        "count",
+        "hasMore",
+        "items",
+        "limit",
+        "links",
+        "offset",
+        "totalResults",
+        "AccountedPeriodType",
+        "ActualFlagMeaning",
+        "ApprovalStatusMeaning",
+        "ApproverEmployeeName",
+        "BatchDescription",
+        "BatchName",
+        "ChartOfAccountsName",
+        "CompletionStatusMeaning",
+        "ControlTotal",
+        "CreatedBy",
+        "CreationDate",
+        "DefaultPeriodName",
+        "ErrorMessage",
+        "FundsStatusMeaning",
+        "JeBatchId",
+        "LastUpdateDate",
+        "LastUpdatedBy",
+        "ParentJeBatchName",
+        "PostedDate",
+        "PostingRunId",
+        "RequestId",
+        "ReversalDate",
+        "ReversalFlag",
+        "ReversalMethodMeaning",
+        "ReversalPeriod",
+        "RunningTotalAccountedCr",
+        "RunningTotalAccountedDr",
+        "RunningTotalCr",
+        "RunningTotalDr",
+        "Status",
+        "StatusMeaning",
+        "UserJeSourceName",
+        "UserPeriodSetName",
+        "batchAttachment",
+        "journalActionLogs",
+        "journalBatchDFF",
+        "journalErrors",
+        "journalHeaders"
+      ]
+    },
+    {
+      "plan_id": "AP_INVOICE_PK_001",
+      "intent_id": "ap_invoice_id_lookup",
+      "module": "AP",
+      "execution_mode": "primary_key_lookup",
+      "path": "/invoices",
+      "method": "GET",
+      "operation_id": "getall_invoices",
+      "resource": "invoices",
+      "tags": [
+        "Invoices"
+      ],
+      "supported_query_params": [
+        "expand",
+        "fields",
+        "onlyData",
+        "links",
+        "limit",
+        "offset",
+        "totalResults",
+        "q",
+        "orderBy",
+        "finder",
+        "effectiveDate"
+      ],
+      "query_params": [
+        {
+          "name": "expand",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implici"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this q"
+        },
+        {
+          "name": "onlyData",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "The resource item payload will be filtered in order to contain only data (no links section, for example)."
+        },
+        {
+          "name": "links",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : &lt;link_relation&gt;<br><br>Example:<br>self,canonical<br>"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0."
+        },
+        {
+          "name": "totalResults",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included.  The default value is \"false\"."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno&gt;=10 and &lt;= 30;Loc!=NY <br><br>Format: ?q=expression1;expression2<br><br>You can use these queryable attributes to filter this collection resource using the q query parameter:<br><ul><li>AccountCodingStatus; string; This value indicates the routing status of the invoice. The invoice can be in t"
+        },
+        {
+          "name": "orderBy",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter orders a resource collection based on the specified fields.  The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\".  Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\".  For example, ?orderBy=field1:asc,field2:desc"
+        },
+        {
+          "name": "finder",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Used as a predefined finder to search the collection.<br><br>Format: ?finder=&lt;finderName&gt;;&lt;variableName&gt;=&lt;variableValue&gt;,&lt;variableName2&gt;=&lt;variableValue2&gt;<br><br>The following are the available finder names and corresponding finder variables:<br><br><ul><li>PrimaryKey: Finds the invoice with the specified primary key.<br>Finder Variables: <ul><li>InvoiceId; integer; The unique invoice identifier.</li></ul></li></ul>"
+        },
+        {
+          "name": "effectiveDate",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This query parameter is used to fetch resources which are effective dated as of the specified start date. The value of this query parameter is a string having a date in yyyy-MM-dd format"
+        }
+      ],
+      "queryable_fields": [
+        "AccountCodingStatus"
+      ],
+      "finders": [
+        {
+          "name": "PrimaryKey",
+          "variables": [
+            "InvoiceId"
+          ]
+        }
+      ],
+      "query_capabilities": {
+        "supports_q": true,
+        "supports_fields": true,
+        "supports_expand": true,
+        "supports_onlyData": true,
+        "supports_finder": true
+      },
+      "response_schema_refs": [
+        "#/components/headers/Metadata-Context",
+        "#/components/headers/REST-Framework-Version",
+        "#/components/schemas/invoices"
+      ],
+      "response_fields": [
+        "count",
+        "hasMore",
+        "items",
+        "limit",
+        "links",
+        "offset",
+        "totalResults",
+        "AccountCodingStatus",
+        "AccountingDate",
+        "AccountingStatus",
+        "AmountPaid",
+        "ApplyAfterDate",
+        "ApprovalStatus",
+        "BankAccount",
+        "BankChargeBearer",
+        "BaseAmount",
+        "BudgetDate",
+        "BusinessUnit",
+        "CanceledBy",
+        "CanceledDate",
+        "CanceledFlag",
+        "ControlAmount",
+        "ConversionDate",
+        "ConversionRate",
+        "ConversionRateType",
+        "CreatedBy",
+        "CreationDate",
+        "DeliveryChannel",
+        "DeliveryChannelCode",
+        "Description",
+        "DocumentCategory",
+        "DocumentFiscalClassificationCodePath",
+        "DocumentSequence",
+        "ExternalBankAccountId",
+        "FirstPartyTaxRegistrationId",
+        "FirstPartyTaxRegistrationNumber",
+        "FundsStatus",
+        "GoodsReceivedDate",
+        "ImageDocumentNumber",
+        "InvoiceAmount",
+        "InvoiceCurrency",
+        "InvoiceDate",
+        "InvoiceGroup",
+        "InvoiceId",
+        "InvoiceNumber",
+        "InvoiceReceivedDate",
+        "InvoiceSource",
+        "InvoiceSourceCode",
+        "InvoiceType",
+        "LastUpdateDate",
+        "LastUpdateLogin",
+        "LastUpdatedBy",
+        "LegalEntity",
+        "LegalEntityIdentifier",
+        "LiabilityDistribution",
+        "PaidStatus",
+        "Party"
+      ]
+    },
+    {
+      "plan_id": "PO_STANDARD_RECEIPT_PK_001",
+      "intent_id": "po_standard_receipt_id_lookup",
+      "module": "PO",
+      "execution_mode": "primary_key_lookup",
+      "path": "/standardReceipts",
+      "method": "GET",
+      "operation_id": "getall_standardReceipts",
+      "resource": "standardReceipts",
+      "tags": [
+        "Standard Receipts"
+      ],
+      "supported_query_params": [
+        "expand",
+        "fields",
+        "onlyData",
+        "links",
+        "limit",
+        "offset",
+        "totalResults",
+        "q",
+        "orderBy",
+        "finder"
+      ],
+      "query_params": [
+        {
+          "name": "expand",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "When this parameter is provided, the specified children are included in the resource payload (instead of just a link). The value of this query parameter is \"all\" or \"\". More than one child can be specified using comma as a separator. Example: ?expand=Employees,Localizations. Nested children can also be provided following the format \"Child.NestedChild\" (Example: ?expand=Employees.Managers). If a nested child is provided (Example: Employees.Managers), the missing children will be processed implici"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links). If an indirect child resource is provided (Example: Employees.Managers), the missing children will be processed implicitly. For example, \"?fields=Employees.Managers:Empname\" is the same as \"?fields=;Employees:;Employees.Managers:Empname\" (which will only return the \"Empname\" field for Managers). the value of this q"
+        },
+        {
+          "name": "onlyData",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "The resource item payload will be filtered in order to contain only data (no links section, for example)."
+        },
+        {
+          "name": "links",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter can be used to show only certain links while accessing a singular resource or a resource collection. The parameter value format is a comma-separated list of : &lt;link_relation&gt;<br><br>Example:<br>self,canonical<br>"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Used to define the starting position of the resource collection. If offset exceeds the resource count then no resources are returned. Default value is 0."
+        },
+        {
+          "name": "totalResults",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          },
+          "description": "The resource collection representation will include the \"estimated row count\" when \"?totalResults=true\", otherwise the count is not included.  The default value is \"false\"."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions. The value of this query parameter is one or more expressions. Example: ?q=Deptno&gt;=10 and &lt;= 30;Loc!=NY <br><br>Format: ?q=expression1;expression2<br><br>You can use these queryable attributes to filter this collection resource using the q query parameter:<br><ul><li>BusinessUnit; string; A unit of an enterprise that performs one or more business functions that can be accum"
+        },
+        {
+          "name": "orderBy",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "This parameter orders a resource collection based on the specified fields.  The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\".  Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\".  For example, ?orderBy=field1:asc,field2:desc"
+        },
+        {
+          "name": "finder",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Used as a predefined finder to search the collection.<br><br>Format: ?finder=&lt;finderName&gt;;&lt;variableName&gt;=&lt;variableValue&gt;,&lt;variableName2&gt;=&lt;variableValue2&gt;<br><br>The following are the available finder names and corresponding finder variables:<br><br><ul><li>PrimaryKey: Finds the standard receipt that matches the primary key criteria specified.<br>Finder Variables: <ul><li>StandardReceiptId; integer; The unique identifier of the standard receipt.</li></ul></li><li>Sta"
+        }
+      ],
+      "queryable_fields": [
+        "BusinessUnit"
+      ],
+      "finders": [
+        {
+          "name": "PrimaryKey",
+          "variables": [
+            "StandardReceiptId"
+          ]
+        }
+      ],
+      "query_capabilities": {
+        "supports_q": true,
+        "supports_fields": true,
+        "supports_expand": true,
+        "supports_onlyData": true,
+        "supports_finder": true
+      },
+      "response_schema_refs": [
+        "#/components/headers/Metadata-Context",
+        "#/components/headers/REST-Framework-Version",
+        "#/components/schemas/standardReceipts"
+      ],
+      "response_fields": [
+        "count",
+        "hasMore",
+        "items",
+        "limit",
+        "links",
+        "offset",
+        "totalResults",
+        "AccountedAmount",
+        "AccountingDate",
+        "Amount",
+        "BusinessUnit",
+        "CardHolderFirstName",
+        "CardHolderLastName",
+        "Comments",
+        "ConversionDate",
+        "ConversionRate",
+        "ConversionRateType",
+        "CreatedBy",
+        "CreationDate",
+        "CreditCardAuthorizationRequestIdentifier",
+        "CreditCardExpirationDate",
+        "CreditCardIssuerCode",
+        "CreditCardTokenNumber",
+        "Currency",
+        "CustomerAccountNumber",
+        "CustomerBank",
+        "CustomerBankAccountNumber",
+        "CustomerBankBranch",
+        "CustomerName",
+        "CustomerSite",
+        "DocumentNumber",
+        "LastUpdateDate",
+        "LastUpdatedBy",
+        "MaturityDate",
+        "PostmarkDate",
+        "ReceiptAtRisk",
+        "ReceiptBatchDate",
+        "ReceiptBatchName",
+        "ReceiptDate",
+        "ReceiptMethod",
+        "ReceiptNumber",
+        "ReceivablesSpecialist",
+        "RemittanceBankAccountNumber",
+        "RemittanceBankAllowOverride",
+        "RemittanceBankBranch",
+        "RemittanceBankDepositDate",
+        "RemittanceBankName",
+        "ReversalCategory",
+        "ReversalComments",
+        "ReversalDate",
+        "ReversalReason",
+        "StandardReceiptId",
+        "State",
+        "Status",
+        "StructuredPaymentReference",
+        "TaxpayerIdentificationNumber",
+        "UnappliedAmount"
+      ]
+    }
+  ]
+}

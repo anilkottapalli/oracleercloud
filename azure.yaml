@@ -1,0 +1,8 @@
+name: oracle-erp-agent-mcp
+metadata:
+  template: oracle-erp-agent-mcp
+services:
+  api:
+    project: .
+    language: python
+    host: containerapp

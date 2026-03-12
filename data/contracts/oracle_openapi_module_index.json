@@ -1,0 +1,1536 @@
+{
+  "CM": {
+    "endpoint_count": 130,
+    "get_count": 64,
+    "top_resources": [
+      [
+        "cashBankAccounts",
+        38
+      ],
+      [
+        "expenseCashAdvances",
+        18
+      ],
+      [
+        "cashExternalTransactions",
+        17
+      ],
+      [
+        "externalBankAccounts",
+        17
+      ],
+      [
+        "cashPools",
+        10
+      ],
+      [
+        "cashBanks",
+        5
+      ],
+      [
+        "cashBankBranches",
+        5
+      ],
+      [
+        "cashBankAccountTransfers",
+        4
+      ],
+      [
+        "bankAccountUserRules",
+        4
+      ],
+      [
+        "cashBankAccountsLOV",
+        2
+      ],
+      [
+        "cashBanksLOV",
+        2
+      ],
+      [
+        "payeeBankAccountsLOV",
+        2
+      ],
+      [
+        "cashBankBranchesLOV",
+        2
+      ],
+      [
+        "expenseReports",
+        2
+      ],
+      [
+        "bankCollectionBusinessUnitsLOV",
+        2
+      ]
+    ],
+    "sample_paths": [
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountGrants",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-bankAccountGrants"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountGrants",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-bankAccountGrants"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountDFF",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-cashBankAccountDFF"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountDFF",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-cashBankAccountDFF"
+      },
+      {
+        "path": "/cashBankAccounts",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts"
+      },
+      {
+        "path": "/cashBankAccounts",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountTransactionCreationRules",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-bankAccountTransactionCreationRules"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountTransactionCreationRules",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-bankAccountTransactionCreationRules"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments/{PaymentDocumentId}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-bankAccountPaymentDocuments"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments/{PaymentDocumentId}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-bankAccountPaymentDocuments"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountGrants/{GrantId}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-bankAccountGrants"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountGrants/{GrantId}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-bankAccountGrants"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments/{PaymentDocumentId}/child/bankAccountCheckbooks",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-bankAccountPaymentDocuments-bankAccountCheckbooks"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments/{PaymentDocumentId}/child/bankAccountCheckbooks",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-bankAccountPaymentDocuments-bankAccountCheckbooks"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments/{PaymentDocumentId}/child/bankAccountCheckbooks/{CheckbookId}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-bankAccountPaymentDocuments-bankAccountCheckbooks"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments/{PaymentDocumentId}/child/bankAccountCheckbooks/{CheckbookId}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-bankAccountPaymentDocuments-bankAccountCheckbooks"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountGlobalDFF/{BankAccountId3}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-cashBankAccountGlobalDFF"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountGlobalDFF/{BankAccountId3}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-cashBankAccountGlobalDFF"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountTransactionCreationRules/{AccountTrxCreationRuleId}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-bankAccountTransactionCreationRules"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountTransactionCreationRules/{AccountTrxCreationRuleId}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-bankAccountTransactionCreationRules"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountTransactionCreationRules/{AccountTrxCreationRuleId}",
+        "method": "DELETE",
+        "resource": "cashBankAccounts",
+        "operation_id": "delete_cashBankAccounts-bankAccountTransactionCreationRules"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-bankAccountPaymentDocuments"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountPaymentDocuments",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-bankAccountPaymentDocuments"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountGlobalDFF",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-cashBankAccountGlobalDFF"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountGlobalDFF",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-cashBankAccountGlobalDFF"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses/{bankAccountUsesUniqID}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-bankAccountUses"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses/{bankAccountUsesUniqID}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-bankAccountUses"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-bankAccountUses"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-bankAccountUses"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses/{bankAccountUsesUniqID}/child/bankAccountPaymentDocumentCategories/{ApPmDocumentCategoryId}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-bankAccountUses-bankAccountPaymentDocumentCategories"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses/{bankAccountUsesUniqID}/child/bankAccountPaymentDocumentCategories/{ApPmDocumentCategoryId}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-bankAccountUses-bankAccountPaymentDocumentCategories"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses/{bankAccountUsesUniqID}/child/bankAccountPaymentDocumentCategories/{ApPmDocumentCategoryId}",
+        "method": "DELETE",
+        "resource": "cashBankAccounts",
+        "operation_id": "delete_cashBankAccounts-bankAccountUses-bankAccountPaymentDocumentCategories"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountDFF/{BankAccountId2}",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "get_cashBankAccounts-cashBankAccountDFF"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/cashBankAccountDFF/{BankAccountId2}",
+        "method": "PATCH",
+        "resource": "cashBankAccounts",
+        "operation_id": "update_cashBankAccounts-cashBankAccountDFF"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses/{bankAccountUsesUniqID}/child/bankAccountPaymentDocumentCategories",
+        "method": "GET",
+        "resource": "cashBankAccounts",
+        "operation_id": "getall_cashBankAccounts-bankAccountUses-bankAccountPaymentDocumentCategories"
+      },
+      {
+        "path": "/cashBankAccounts/{BankAccountId}/child/bankAccountUses/{bankAccountUsesUniqID}/child/bankAccountPaymentDocumentCategories",
+        "method": "POST",
+        "resource": "cashBankAccounts",
+        "operation_id": "create_cashBankAccounts-bankAccountUses-bankAccountPaymentDocumentCategories"
+      },
+      {
+        "path": "/cashBanks",
+        "method": "GET",
+        "resource": "cashBanks",
+        "operation_id": "getall_cashBanks"
+      },
+      {
+        "path": "/cashBanks",
+        "method": "POST",
+        "resource": "cashBanks",
+        "operation_id": "create_cashBanks"
+      },
+      {
+        "path": "/cashBanks/{BankPartyId}",
+        "method": "GET",
+        "resource": "cashBanks",
+        "operation_id": "get_cashBanks"
+      },
+      {
+        "path": "/cashBanks/{BankPartyId}",
+        "method": "PATCH",
+        "resource": "cashBanks",
+        "operation_id": "update_cashBanks"
+      },
+      {
+        "path": "/cashBanks/{BankPartyId}",
+        "method": "DELETE",
+        "resource": "cashBanks",
+        "operation_id": "delete_cashBanks"
+      },
+      {
+        "path": "/cashExternalTransactions/{ExternalTransactionId}/child/attachments",
+        "method": "GET",
+        "resource": "cashExternalTransactions",
+        "operation_id": "getall_cashExternalTransactions-attachments"
+      },
+      {
+        "path": "/cashExternalTransactions/{ExternalTransactionId}/child/attachments",
+        "method": "POST",
+        "resource": "cashExternalTransactions",
+        "operation_id": "create_cashExternalTransactions-attachments"
+      },
+      {
+        "path": "/cashExternalTransactions/{ExternalTransactionId}/child/attachments/{attachmentsUniqID}",
+        "method": "GET",
+        "resource": "cashExternalTransactions",
+        "operation_id": "get_cashExternalTransactions-attachments"
+      },
+      {
+        "path": "/cashExternalTransactions/{ExternalTransactionId}/child/attachments/{attachmentsUniqID}",
+        "method": "PATCH",
+        "resource": "cashExternalTransactions",
+        "operation_id": "update_cashExternalTransactions-attachments"
+      },
+      {
+        "path": "/cashExternalTransactions/{ExternalTransactionId}/child/attachments/{attachmentsUniqID}",
+        "method": "DELETE",
+        "resource": "cashExternalTransactions",
+        "operation_id": "delete_cashExternalTransactions-attachments"
+      },
+      {
+        "path": "/cashExternalTransactions/{ExternalTransactionId}/child/cashExternalTransactionDFF",
+        "method": "GET",
+        "resource": "cashExternalTransactions",
+        "operation_id": "getall_cashExternalTransactions-cashExternalTransactionDFF"
+      },
+      {
+        "path": "/cashExternalTransactions/{ExternalTransactionId}/child/cashExternalTransactionDFF",
+        "method": "POST",
+        "resource": "cashExternalTransactions",
+        "operation_id": "create_cashExternalTransactions-cashExternalTransactionDFF"
+      }
+    ]
+  },
+  "GL": {
+    "endpoint_count": 194,
+    "get_count": 138,
+    "top_resources": [
+      [
+        "journalBatches",
+        36
+      ],
+      [
+        "fedDATAActBalances",
+        15
+      ],
+      [
+        "fedLedgerOptions",
+        14
+      ],
+      [
+        "jointVentureGLTransactions",
+        13
+      ],
+      [
+        "jointVentureSLATransactions",
+        13
+      ],
+      [
+        "jointVentureSLADistributions",
+        12
+      ],
+      [
+        "jointVentureGLDistributions",
+        12
+      ],
+      [
+        "jointVentureBasicGLDistributions",
+        8
+      ],
+      [
+        "jointVentureBasicSLADistributions",
+        8
+      ],
+      [
+        "fedGroups",
+        8
+      ],
+      [
+        "jointVentureAccountingHeaders",
+        8
+      ],
+      [
+        "carriedInterestSLADistributions",
+        3
+      ],
+      [
+        "carriedInterestGLDistributions",
+        3
+      ],
+      [
+        "dataAccessSetLedgersLOV",
+        2
+      ],
+      [
+        "accountCombinationsLOV",
+        2
+      ],
+      [
+        "jointVentureGLTransactionTotals",
+        2
+      ],
+      [
+        "ledgersLOV",
+        2
+      ],
+      [
+        "accountCombinationsShorthandAliasesLOV",
+        2
+      ],
+      [
+        "accountingPeriodsLOV",
+        2
+      ],
+      [
+        "jointVentureSLATransactionTotals",
+        2
+      ]
+    ],
+    "sample_paths": [
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionChanges",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "getall_jointVentureGLTransactions-transactionChanges"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionDFF/{TransactionId}",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "get_jointVentureGLTransactions-transactionDFF"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionDFF/{TransactionId}",
+        "method": "PATCH",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "update_jointVentureGLTransactions-transactionDFF"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "get_jointVentureGLTransactions"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}",
+        "method": "PATCH",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "update_jointVentureGLTransactions"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}",
+        "method": "DELETE",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "delete_jointVentureGLTransactions"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/action/clearOwnershipAssignment",
+        "method": "POST",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "do_clearOwnershipAssignment_jointVentureGLTransactions"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionAccount",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "getall_jointVentureGLTransactions-transactionAccount"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionChanges/{transactionChangesUniqID}",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "get_jointVentureGLTransactions-transactionChanges"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionAccount/{_CODE_COMBINATION_ID}",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "get_jointVentureGLTransactions-transactionAccount"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionDFF",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "getall_jointVentureGLTransactions-transactionDFF"
+      },
+      {
+        "path": "/jointVentureGLTransactions/{transactionId}/child/transactionDFF",
+        "method": "POST",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "create_jointVentureGLTransactions-transactionDFF"
+      },
+      {
+        "path": "/jointVentureGLTransactions",
+        "method": "GET",
+        "resource": "jointVentureGLTransactions",
+        "operation_id": "getall_jointVentureGLTransactions"
+      },
+      {
+        "path": "/dataAccessSetLedgersLOV",
+        "method": "GET",
+        "resource": "dataAccessSetLedgersLOV",
+        "operation_id": "getall_dataAccessSetLedgersLOV"
+      },
+      {
+        "path": "/dataAccessSetLedgersLOV/{LedgerId}",
+        "method": "GET",
+        "resource": "dataAccessSetLedgersLOV",
+        "operation_id": "get_dataAccessSetLedgersLOV"
+      },
+      {
+        "path": "/accountCombinationsLOV/{_CODE_COMBINATION_ID}",
+        "method": "GET",
+        "resource": "accountCombinationsLOV",
+        "operation_id": "get_accountCombinationsLOV"
+      },
+      {
+        "path": "/accountCombinationsLOV",
+        "method": "GET",
+        "resource": "accountCombinationsLOV",
+        "operation_id": "getall_accountCombinationsLOV"
+      },
+      {
+        "path": "/jointVentureGLTransactionTotals",
+        "method": "GET",
+        "resource": "jointVentureGLTransactionTotals",
+        "operation_id": "getall_jointVentureGLTransactionTotals"
+      },
+      {
+        "path": "/jointVentureGLTransactionTotals/{jointVentureGLTransactionTotalsUniqID}",
+        "method": "GET",
+        "resource": "jointVentureGLTransactionTotals",
+        "operation_id": "get_jointVentureGLTransactionTotals"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions/{distributionId}/child/distributionDFF/{DistributionId}",
+        "method": "GET",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "get_jointVentureBasicGLDistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions/{distributionId}/child/distributionDFF/{DistributionId}",
+        "method": "PATCH",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "update_jointVentureBasicGLDistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions/{distributionId}/child/distributionDFF",
+        "method": "GET",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "getall_jointVentureBasicGLDistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions/{distributionId}/child/distributionDFF",
+        "method": "POST",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "create_jointVentureBasicGLDistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions/{distributionId}",
+        "method": "GET",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "get_jointVentureBasicGLDistributions"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions/{distributionId}",
+        "method": "PATCH",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "update_jointVentureBasicGLDistributions"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions/{distributionId}",
+        "method": "DELETE",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "delete_jointVentureBasicGLDistributions"
+      },
+      {
+        "path": "/jointVentureBasicGLDistributions",
+        "method": "GET",
+        "resource": "jointVentureBasicGLDistributions",
+        "operation_id": "getall_jointVentureBasicGLDistributions"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions",
+        "method": "GET",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "getall_jointVentureBasicSLADistributions"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions/{distributionId}/child/distributionDFF/{DistributionId}",
+        "method": "GET",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "get_jointVentureBasicSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions/{distributionId}/child/distributionDFF/{DistributionId}",
+        "method": "PATCH",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "update_jointVentureBasicSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions/{distributionId}/child/distributionDFF",
+        "method": "GET",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "getall_jointVentureBasicSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions/{distributionId}/child/distributionDFF",
+        "method": "POST",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "create_jointVentureBasicSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions/{distributionId}",
+        "method": "GET",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "get_jointVentureBasicSLADistributions"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions/{distributionId}",
+        "method": "PATCH",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "update_jointVentureBasicSLADistributions"
+      },
+      {
+        "path": "/jointVentureBasicSLADistributions/{distributionId}",
+        "method": "DELETE",
+        "resource": "jointVentureBasicSLADistributions",
+        "operation_id": "delete_jointVentureBasicSLADistributions"
+      },
+      {
+        "path": "/ledgersLOV/{LedgerId}",
+        "method": "GET",
+        "resource": "ledgersLOV",
+        "operation_id": "get_ledgersLOV"
+      },
+      {
+        "path": "/ledgersLOV",
+        "method": "GET",
+        "resource": "ledgersLOV",
+        "operation_id": "getall_ledgersLOV"
+      },
+      {
+        "path": "/accountCombinationsShorthandAliasesLOV",
+        "method": "GET",
+        "resource": "accountCombinationsShorthandAliasesLOV",
+        "operation_id": "getall_accountCombinationsShorthandAliasesLOV"
+      },
+      {
+        "path": "/accountCombinationsShorthandAliasesLOV/{accountCombinationsShorthandAliasesLOVUniqID}",
+        "method": "GET",
+        "resource": "accountCombinationsShorthandAliasesLOV",
+        "operation_id": "get_accountCombinationsShorthandAliasesLOV"
+      },
+      {
+        "path": "/jointVentureSLADistributions",
+        "method": "GET",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "getall_jointVentureSLADistributions"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}/child/distributionDFF/{DistributionId}",
+        "method": "GET",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "get_jointVentureSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}/child/distributionDFF/{DistributionId}",
+        "method": "PATCH",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "update_jointVentureSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}/child/Account",
+        "method": "GET",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "getall_jointVentureSLADistributions-Account"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}/child/distributionDFF",
+        "method": "GET",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "getall_jointVentureSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}/child/distributionDFF",
+        "method": "POST",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "create_jointVentureSLADistributions-distributionDFF"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}/child/Account/{_CODE_COMBINATION_ID}",
+        "method": "GET",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "get_jointVentureSLADistributions-Account"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}/child/partnerOffsetAccount",
+        "method": "GET",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "getall_jointVentureSLADistributions-partnerOffsetAccount"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}",
+        "method": "GET",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "get_jointVentureSLADistributions"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}",
+        "method": "PATCH",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "update_jointVentureSLADistributions"
+      },
+      {
+        "path": "/jointVentureSLADistributions/{distributionId}",
+        "method": "DELETE",
+        "resource": "jointVentureSLADistributions",
+        "operation_id": "delete_jointVentureSLADistributions"
+      }
+    ]
+  },
+  "AP": {
+    "endpoint_count": 419,
+    "get_count": 248,
+    "top_resources": [
+      [
+        "invoices",
+        80
+      ],
+      [
+        "expenseReports",
+        70
+      ],
+      [
+        "receivablesInvoices",
+        67
+      ],
+      [
+        "payablesInterfaceInvoices",
+        26
+      ],
+      [
+        "payablesPayments",
+        21
+      ],
+      [
+        "buyerInitiatedEarlyPaymentOffers",
+        16
+      ],
+      [
+        "autoInvoiceInterfaceLines",
+        11
+      ],
+      [
+        "fedPaymentFormatMappings",
+        10
+      ],
+      [
+        "nettingAgreements",
+        10
+      ],
+      [
+        "paymentsExternalPayees",
+        8
+      ],
+      [
+        "payablesPaymentTerms",
+        8
+      ],
+      [
+        "invoiceHolds",
+        8
+      ],
+      [
+        "interimDocumentsPayables",
+        5
+      ],
+      [
+        "payablesDistributionSets",
+        4
+      ],
+      [
+        "payablesTaxReportingEntities",
+        4
+      ],
+      [
+        "payablesCalendarTypes",
+        4
+      ],
+      [
+        "instrumentAssignments",
+        4
+      ],
+      [
+        "leaseAccountingPaymentItems",
+        3
+      ],
+      [
+        "paymentProcessRequests",
+        3
+      ],
+      [
+        "payablesInvoiceTolerances",
+        2
+      ]
+    ],
+    "sample_paths": [
+      {
+        "path": "/payablesInvoiceTolerances/{toleranceId}",
+        "method": "GET",
+        "resource": "payablesInvoiceTolerances",
+        "operation_id": "get_payablesInvoiceTolerances"
+      },
+      {
+        "path": "/payablesInvoiceTolerances",
+        "method": "GET",
+        "resource": "payablesInvoiceTolerances",
+        "operation_id": "getall_payablesInvoiceTolerances"
+      },
+      {
+        "path": "/payablesIncomeTaxRegionsLOV",
+        "method": "GET",
+        "resource": "payablesIncomeTaxRegionsLOV",
+        "operation_id": "getall_payablesIncomeTaxRegionsLOV"
+      },
+      {
+        "path": "/payablesIncomeTaxRegionsLOV/{RegionShortName}",
+        "method": "GET",
+        "resource": "payablesIncomeTaxRegionsLOV",
+        "operation_id": "get_payablesIncomeTaxRegionsLOV"
+      },
+      {
+        "path": "/payablesDistributionSetsLOV",
+        "method": "GET",
+        "resource": "payablesDistributionSetsLOV",
+        "operation_id": "getall_payablesDistributionSetsLOV"
+      },
+      {
+        "path": "/payablesDistributionSetsLOV/{DistributionSetId}",
+        "method": "GET",
+        "resource": "payablesDistributionSetsLOV",
+        "operation_id": "get_payablesDistributionSetsLOV"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceLines"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceLines"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineDFF/{CustomerTrxLineId}",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/notes/{NoteId}/enclosure/NoteTxt",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-notes-NoteTxt"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/notes/{NoteId}/enclosure/NoteTxt",
+        "method": "PUT",
+        "resource": "receivablesInvoices",
+        "operation_id": "replace_receivablesInvoices-notes-NoteTxt"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/notes/{NoteId}/enclosure/NoteTxt",
+        "method": "DELETE",
+        "resource": "receivablesInvoices",
+        "operation_id": "delete_receivablesInvoices-notes-NoteTxt"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/notes/{NoteId}",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-notes"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceDistributions/{DistributionId}/child/receivablesInvoiceDistributionDFF/{CustTrxLineGlDistId}",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-receivablesInvoiceDistributions-receivablesInvoiceDistributionDFF"
+      },
+      {
+        "path": "/receivablesInvoices",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices"
+      },
+      {
+        "path": "/receivablesInvoices",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/attachments/{attachmentsUniqID}/enclosure/FileWebImage",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-attachments-FileWebImage"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceInstallments/{InstallmentId}/child/receivablesInvoiceInstallmentNotes",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceInstallments-receivablesInvoiceInstallmentNotes"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceInstallments/{InstallmentId}/child/receivablesInvoiceInstallmentNotes",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceInstallments-receivablesInvoiceInstallmentNotes"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceDistributions/{DistributionId}/child/receivablesInvoiceDistributionDFF",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceDistributions-receivablesInvoiceDistributionDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceDistributions/{DistributionId}/child/receivablesInvoiceDistributionDFF",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceDistributions-receivablesInvoiceDistributionDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceTransactionDFF",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceTransactionDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceTransactionDFF",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceTransactionDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-attachments-FileContents"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents",
+        "method": "PUT",
+        "resource": "receivablesInvoices",
+        "operation_id": "replace_receivablesInvoices-attachments-FileContents"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents",
+        "method": "DELETE",
+        "resource": "receivablesInvoices",
+        "operation_id": "delete_receivablesInvoices-attachments-FileContents"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceInstallments/{InstallmentId}",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-receivablesInvoiceInstallments"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceInstallments/{InstallmentId}",
+        "method": "PATCH",
+        "resource": "receivablesInvoices",
+        "operation_id": "update_receivablesInvoices-receivablesInvoiceInstallments"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineDFF",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineDFF",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineGdf",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineGdf"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineGdf",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineGdf"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/attachments",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceLines-attachments"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/attachments",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceLines-attachments"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceGdf",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceGdf"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceGdf",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceGdf"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/attachments",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-attachments"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/attachments",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-attachments"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-receivablesInvoiceLines"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceDFF",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceDFF",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceDFF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceInstallments/{InstallmentId}/child/receivablesInvoiceInstallmentGDF",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceInstallments-receivablesInvoiceInstallmentGDF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceInstallments/{InstallmentId}/child/receivablesInvoiceInstallmentGDF",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceInstallments-receivablesInvoiceInstallmentGDF"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineTaxLines",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineTaxLines"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineTaxLines",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineTaxLines"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/attachments/{attachmentsUniqID}",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-attachments"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/notes",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-notes"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/notes",
+        "method": "POST",
+        "resource": "receivablesInvoices",
+        "operation_id": "create_receivablesInvoices-notes"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceLines/{CustomerTransactionLineId}/child/receivablesInvoiceLineTaxLines/{CustomerTransactionLineId2}",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "get_receivablesInvoices-receivablesInvoiceLines-receivablesInvoiceLineTaxLines"
+      },
+      {
+        "path": "/receivablesInvoices/{CustomerTransactionId}/child/receivablesInvoiceInstallments",
+        "method": "GET",
+        "resource": "receivablesInvoices",
+        "operation_id": "getall_receivablesInvoices-receivablesInvoiceInstallments"
+      }
+    ]
+  },
+  "FA": {
+    "endpoint_count": 8,
+    "get_count": 8,
+    "top_resources": [
+      [
+        "routingResults",
+        4
+      ],
+      [
+        "fixedAssetCategoriesLOV",
+        2
+      ],
+      [
+        "fixedAssetBooksLOV",
+        2
+      ]
+    ],
+    "sample_paths": [
+      {
+        "path": "/fixedAssetCategoriesLOV",
+        "method": "GET",
+        "resource": "fixedAssetCategoriesLOV",
+        "operation_id": "getall_fixedAssetCategoriesLOV"
+      },
+      {
+        "path": "/fixedAssetCategoriesLOV/{fixedAssetCategoriesLOVUniqID}",
+        "method": "GET",
+        "resource": "fixedAssetCategoriesLOV",
+        "operation_id": "get_fixedAssetCategoriesLOV"
+      },
+      {
+        "path": "/fixedAssetBooksLOV",
+        "method": "GET",
+        "resource": "fixedAssetBooksLOV",
+        "operation_id": "getall_fixedAssetBooksLOV"
+      },
+      {
+        "path": "/fixedAssetBooksLOV/{fixedAssetBooksLOVUniqID}",
+        "method": "GET",
+        "resource": "fixedAssetBooksLOV",
+        "operation_id": "get_fixedAssetBooksLOV"
+      },
+      {
+        "path": "/routingResults/{TransactionId}/child/Participants/{ParticipantId}/child/ListBuilders",
+        "method": "GET",
+        "resource": "routingResults",
+        "operation_id": "getall_routingResults-Participants-ListBuilders"
+      },
+      {
+        "path": "/routingResults/{TransactionId}/child/Participants/{ParticipantId}/child/ListBuilders/{Id}",
+        "method": "GET",
+        "resource": "routingResults",
+        "operation_id": "get_routingResults-Participants-ListBuilders"
+      },
+      {
+        "path": "/routingResults/{TransactionId}/child/Participants/{ParticipantId}",
+        "method": "GET",
+        "resource": "routingResults",
+        "operation_id": "get_routingResults-Participants"
+      },
+      {
+        "path": "/routingResults/{TransactionId}/child/Participants",
+        "method": "GET",
+        "resource": "routingResults",
+        "operation_id": "getall_routingResults-Participants"
+      }
+    ]
+  },
+  "PO": {
+    "endpoint_count": 47,
+    "get_count": 34,
+    "top_resources": [
+      [
+        "standardReceipts",
+        21
+      ],
+      [
+        "receivablesCustomerAccountSiteActivities",
+        6
+      ],
+      [
+        "receivablesCustomerAccountActivities",
+        6
+      ],
+      [
+        "receiptMethodAssignments",
+        5
+      ],
+      [
+        "receiptMethods",
+        4
+      ],
+      [
+        "payablesAndProcurementOptions",
+        2
+      ],
+      [
+        "purchaseToPayLegalEntitiesLOV",
+        2
+      ],
+      [
+        "expenses",
+        1
+      ]
+    ],
+    "sample_paths": [
+      {
+        "path": "/receiptMethodAssignments/{CustomerReceiptMethodId}",
+        "method": "GET",
+        "resource": "receiptMethodAssignments",
+        "operation_id": "get_receiptMethodAssignments"
+      },
+      {
+        "path": "/receiptMethodAssignments/{CustomerReceiptMethodId}",
+        "method": "PATCH",
+        "resource": "receiptMethodAssignments",
+        "operation_id": "update_receiptMethodAssignments"
+      },
+      {
+        "path": "/receiptMethodAssignments/{CustomerReceiptMethodId}",
+        "method": "DELETE",
+        "resource": "receiptMethodAssignments",
+        "operation_id": "delete_receiptMethodAssignments"
+      },
+      {
+        "path": "/receiptMethodAssignments",
+        "method": "GET",
+        "resource": "receiptMethodAssignments",
+        "operation_id": "getall_receiptMethodAssignments"
+      },
+      {
+        "path": "/receiptMethodAssignments",
+        "method": "POST",
+        "resource": "receiptMethodAssignments",
+        "operation_id": "create_receiptMethodAssignments"
+      },
+      {
+        "path": "/payablesAndProcurementOptions",
+        "method": "GET",
+        "resource": "payablesAndProcurementOptions",
+        "operation_id": "getall_payablesAndProcurementOptions"
+      },
+      {
+        "path": "/payablesAndProcurementOptions/{businessUnitId}",
+        "method": "GET",
+        "resource": "payablesAndProcurementOptions",
+        "operation_id": "get_payablesAndProcurementOptions"
+      },
+      {
+        "path": "/expenses/action/sendEmailNotification",
+        "method": "POST",
+        "resource": "expenses",
+        "operation_id": "doall_sendEmailNotification_expenses"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "get_standardReceipts-attachments-FileContents"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents",
+        "method": "PUT",
+        "resource": "standardReceipts",
+        "operation_id": "replace_standardReceipts-attachments-FileContents"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/attachments/{attachmentsUniqID}/enclosure/FileContents",
+        "method": "DELETE",
+        "resource": "standardReceipts",
+        "operation_id": "delete_standardReceipts-attachments-FileContents"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/standardReceiptDFF/{CashReceiptId}",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "get_standardReceipts-standardReceiptDFF"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/standardReceiptGdf",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "getall_standardReceipts-standardReceiptGdf"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/standardReceiptGdf",
+        "method": "POST",
+        "resource": "standardReceipts",
+        "operation_id": "create_standardReceipts-standardReceiptGdf"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/remittanceReferences/{RemittanceReferenceId}",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "get_standardReceipts-remittanceReferences"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/attachments",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "getall_standardReceipts-attachments"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/attachments",
+        "method": "POST",
+        "resource": "standardReceipts",
+        "operation_id": "create_standardReceipts-attachments"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/attachments/{attachmentsUniqID}",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "get_standardReceipts-attachments"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/attachments/{attachmentsUniqID}/enclosure/FileWebImage",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "get_standardReceipts-attachments-FileWebImage"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "get_standardReceipts"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}",
+        "method": "PATCH",
+        "resource": "standardReceipts",
+        "operation_id": "update_standardReceipts"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}",
+        "method": "DELETE",
+        "resource": "standardReceipts",
+        "operation_id": "delete_standardReceipts"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/remittanceReferences",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "getall_standardReceipts-remittanceReferences"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/remittanceReferences",
+        "method": "POST",
+        "resource": "standardReceipts",
+        "operation_id": "create_standardReceipts-remittanceReferences"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/standardReceiptDFF",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "getall_standardReceipts-standardReceiptDFF"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/standardReceiptDFF",
+        "method": "POST",
+        "resource": "standardReceipts",
+        "operation_id": "create_standardReceipts-standardReceiptDFF"
+      },
+      {
+        "path": "/standardReceipts",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "getall_standardReceipts"
+      },
+      {
+        "path": "/standardReceipts",
+        "method": "POST",
+        "resource": "standardReceipts",
+        "operation_id": "create_standardReceipts"
+      },
+      {
+        "path": "/standardReceipts/{StandardReceiptId}/child/standardReceiptGdf/{CashReceiptId}",
+        "method": "GET",
+        "resource": "standardReceipts",
+        "operation_id": "get_standardReceipts-standardReceiptGdf"
+      },
+      {
+        "path": "/receivablesCustomerAccountSiteActivities/{BillToSiteUseId}/child/standardReceipts",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountSiteActivities",
+        "operation_id": "getall_receivablesCustomerAccountSiteActivities-standardReceipts"
+      },
+      {
+        "path": "/receivablesCustomerAccountSiteActivities/{BillToSiteUseId}/child/standardReceipts/{StandardReceiptId}",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountSiteActivities",
+        "operation_id": "get_receivablesCustomerAccountSiteActivities-standardReceipts"
+      },
+      {
+        "path": "/receivablesCustomerAccountSiteActivities/{BillToSiteUseId}/child/standardReceiptApplications",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountSiteActivities",
+        "operation_id": "getall_receivablesCustomerAccountSiteActivities-standardReceiptApplications"
+      },
+      {
+        "path": "/receivablesCustomerAccountSiteActivities/{BillToSiteUseId}/child/standardReceiptApplications/{ApplicationId}",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountSiteActivities",
+        "operation_id": "get_receivablesCustomerAccountSiteActivities-standardReceiptApplications"
+      },
+      {
+        "path": "/receivablesCustomerAccountSiteActivities/{BillToSiteUseId}/child/standardReceiptApplications/{ApplicationId2}/child/standardReceiptApplicationDFF/{ReceivableApplicationId}",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountSiteActivities",
+        "operation_id": "get_receivablesCustomerAccountSiteActivities-standardReceiptApplications-standardReceiptApplicationDFF"
+      },
+      {
+        "path": "/receivablesCustomerAccountSiteActivities/{BillToSiteUseId}/child/standardReceiptApplications/{ApplicationId}/child/standardReceiptApplicationDFF",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountSiteActivities",
+        "operation_id": "getall_receivablesCustomerAccountSiteActivities-standardReceiptApplications-standardReceiptApplicationDFF"
+      },
+      {
+        "path": "/purchaseToPayLegalEntitiesLOV/{LegalEntityId}",
+        "method": "GET",
+        "resource": "purchaseToPayLegalEntitiesLOV",
+        "operation_id": "get_purchaseToPayLegalEntitiesLOV"
+      },
+      {
+        "path": "/purchaseToPayLegalEntitiesLOV",
+        "method": "GET",
+        "resource": "purchaseToPayLegalEntitiesLOV",
+        "operation_id": "getall_purchaseToPayLegalEntitiesLOV"
+      },
+      {
+        "path": "/receivablesCustomerAccountActivities/{AccountId}/child/standardReceipts",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountActivities",
+        "operation_id": "getall_receivablesCustomerAccountActivities-standardReceipts"
+      },
+      {
+        "path": "/receivablesCustomerAccountActivities/{AccountId}/child/standardReceiptApplications",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountActivities",
+        "operation_id": "getall_receivablesCustomerAccountActivities-standardReceiptApplications"
+      },
+      {
+        "path": "/receivablesCustomerAccountActivities/{AccountId}/child/standardReceipts/{StandardReceiptId}",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountActivities",
+        "operation_id": "get_receivablesCustomerAccountActivities-standardReceipts"
+      },
+      {
+        "path": "/receivablesCustomerAccountActivities/{AccountId}/child/standardReceiptApplications/{ApplicationId2}/child/standardReceiptApplicationDFF/{ReceivableApplicationId}",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountActivities",
+        "operation_id": "get_receivablesCustomerAccountActivities-standardReceiptApplications-standardReceiptApplicationDFF"
+      },
+      {
+        "path": "/receivablesCustomerAccountActivities/{AccountId}/child/standardReceiptApplications/{ApplicationId}/child/standardReceiptApplicationDFF",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountActivities",
+        "operation_id": "getall_receivablesCustomerAccountActivities-standardReceiptApplications-standardReceiptApplicationDFF"
+      },
+      {
+        "path": "/receivablesCustomerAccountActivities/{AccountId}/child/standardReceiptApplications/{ApplicationId}",
+        "method": "GET",
+        "resource": "receivablesCustomerAccountActivities",
+        "operation_id": "get_receivablesCustomerAccountActivities-standardReceiptApplications"
+      },
+      {
+        "path": "/receiptMethods/{ReceiptMethodId}/child/receiptMethodDFF",
+        "method": "GET",
+        "resource": "receiptMethods",
+        "operation_id": "getall_receiptMethods-receiptMethodDFF"
+      },
+      {
+        "path": "/receiptMethods/{ReceiptMethodId}/child/receiptMethodDFF/{ReceiptMethodId2}",
+        "method": "GET",
+        "resource": "receiptMethods",
+        "operation_id": "get_receiptMethods-receiptMethodDFF"
+      },
+      {
+        "path": "/receiptMethods",
+        "method": "GET",
+        "resource": "receiptMethods",
+        "operation_id": "getall_receiptMethods"
+      },
+      {
+        "path": "/receiptMethods/{ReceiptMethodId}",
+        "method": "GET",
+        "resource": "receiptMethods",
+        "operation_id": "get_receiptMethods"
+      }
+    ]
+  }
+}

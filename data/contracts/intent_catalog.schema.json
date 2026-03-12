@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oracle ERP Intent Catalog Item",
+  "type": "object",
+  "required": [
+    "intent_id",
+    "module",
+    "business_object",
+    "answer_type",
+    "complexity",
+    "required_entities",
+    "allowed_plans"
+  ],
+  "properties": {
+    "intent_id": {
+      "type": "string"
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "AP",
+        "GL",
+        "CM",
+        "FA",
+        "PO"
+      ]
+    },
+    "business_object": {
+      "type": "string"
+    },
+    "answer_type": {
+      "type": "string",
+      "enum": [
+        "detail",
+        "list",
+        "count",
+        "summary",
+        "exception",
+        "comparison",
+        "trend"
+      ]
+    },
+    "complexity": {
+      "type": "string",
+      "enum": [
+        "single-step",
+        "multi-step",
+        "cross-module"
+      ]
+    },
+    "required_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optional_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_plans": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clarification_policy": {
+      "type": "string"
+    },
+    "no_invention_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

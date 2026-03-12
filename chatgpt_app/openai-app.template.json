@@ -1,0 +1,52 @@
+{
+  "name": "oracle-erp-agent",
+  "display_name": "Oracle ERP Agent",
+  "description": "ChatGPT app starter for grounded Oracle ERP Cloud question answering over MCP-backed tools.",
+  "version": "0.1.0",
+  "mcp": {
+    "server_module": "mcp.server",
+    "server_entrypoint": "run_stdio"
+  },
+  "tools": [
+    {
+      "name": "query_oracle_erp",
+      "description": "Answer Oracle ERP Cloud questions using grounded plans and safe tool execution."
+    },
+    {
+      "name": "search_common_questions",
+      "description": "Search the seeded common-question library by module or phrase."
+    },
+    {
+      "name": "get_question_library_summary",
+      "description": "Return coverage statistics for the question library."
+    },
+    {
+      "name": "get_supported_modules",
+      "description": "List supported Oracle ERP Cloud modules."
+    },
+    {
+      "name": "get_supported_intents",
+      "description": "List supported intents inferred from the question library."
+    },
+    {
+      "name": "render_oracle_answer",
+      "description": "Render an Oracle answer payload as summary card, table, and trace."
+    },
+    {
+      "name": "render_records_table",
+      "description": "Render records as a simple table structure."
+    },
+    {
+      "name": "render_trace",
+      "description": "Render a compact trace summary for an Oracle answer payload."
+    },
+    {
+      "name": "render_question_dashboard",
+      "description": "Render useful metrics from the data returned for one user question."
+    }
+  ],
+  "notes": [
+    "Template only: adapt to the current Apps SDK packaging requirements in your environment.",
+    "Keep Oracle credentials server-side; never place them in app metadata."
+  ]
+}

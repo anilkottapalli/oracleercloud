@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "defaults": {
+    "onlyData": true,
+    "limit": 200
+  },
+  "endpoints": [
+    {
+      "name": "gl_journal_batches",
+      "module": "GL",
+      "path": "/journalBatches",
+      "method": "GET",
+      "strategy": "finder",
+      "default_params": {
+        "onlyData": true,
+        "limit": 200
+      },
+      "entity_mappings": {
+        "period_name": {
+          "target": "finder",
+          "finder_variable": "AccountingPeriod",
+          "field_candidates": [
+            "AccountedPeriodType"
+          ],
+          "required": true
+        },
+        "batch_name": {
+          "target": "finder",
+          "finder_variable": "BatchName"
+        },
+        "journal_source": {
+          "target": "q",
+          "field_candidates": [
+            "JournalSource",
+            "Source"
+          ],
+          "operator": "="
+        },
+        "ledger_name": {
+          "target": "q",
+          "field_candidates": [
+            "LedgerName",
+            "Ledger"
+          ],
+          "operator": "="
+        }
+      },
+      "finder_name": "JournalsFinder"
+    },
+    {
+      "name": "ap_invoices",
+      "module": "AP",
+      "path": "/invoices",
+      "method": "GET",
+      "strategy": "q",
+      "default_params": {
+        "onlyData": true,
+        "limit": 200
+      },
+      "entity_mappings": {
+        "supplier_name": {
+          "field_candidates": [
+            "Supplier",
+            "SupplierName",
+            "SupplierNumber"
+          ],
+          "operator": "="
+        },
+        "invoice_number": {
+          "field_candidates": [
+            "InvoiceNumber"
+          ],
+          "operator": "="
+        },
+        "invoice_status": {
+          "field_candidates": [
+            "InvoiceStatus",
+            "ApprovalStatus",
+            "ValidationStatus"
+          ],
+          "operator": "="
+        },
+        "business_unit": {
+          "field_candidates": [
+            "BusinessUnit",
+            "BusinessUnitName"
+          ],
+          "operator": "="
+        },
+        "effective_date": {
+          "target": "param",
+          "param_name": "effectiveDate"
+        }
+      }
+    },
+    {
+      "name": "cm_cash_bank_accounts",
+      "module": "CM",
+      "path": "/cashBankAccounts",
+      "method": "GET",
+      "strategy": "q",
+      "default_params": {
+        "onlyData": true,
+        "limit": 200
+      },
+      "entity_mappings": {
+        "bank_account_name": {
+          "field_candidates": [
+            "BankAccountName",
+            "AccountName"
+          ],
+          "operator": "="
+        },
+        "bank_name": {
+          "field_candidates": [
+            "BankName"
+          ],
+          "operator": "="
+        },
+        "bank_branch_name": {
+          "field_candidates": [
+            "BankBranchName"
+          ],
+          "operator": "="
+        },
+        "currency_code": {
+          "field_candidates": [
+            "CurrencyCode",
+            "Currency"
+          ],
+          "operator": "="
+        },
+        "account_number": {
+          "field_candidates": [
+            "BankAccountNumber",
+            "AccountNumber"
+          ],
+          "operator": "="
+        }
+      }
+    },
+    {
+      "name": "fa_fixed_asset_books",
+      "module": "FA",
+      "path": "/fixedAssetBooksLOV",
+      "method": "GET",
+      "strategy": "q",
+      "default_params": {
+        "onlyData": true,
+        "limit": 200
+      },
+      "entity_mappings": {
+        "book_name": {
+          "field_candidates": [
+            "Book",
+            "BookName",
+            "BookTypeCode"
+          ],
+          "operator": "="
+        },
+        "asset_book": {
+          "field_candidates": [
+            "Book",
+            "BookName",
+            "BookTypeCode"
+          ],
+          "operator": "="
+        }
+      }
+    },
+    {
+      "name": "po_standard_receipts",
+      "module": "PO",
+      "path": "/standardReceipts",
+      "method": "GET",
+      "strategy": "q",
+      "default_params": {
+        "onlyData": true,
+        "limit": 200
+      },
+      "entity_mappings": {
+        "business_unit": {
+          "field_candidates": [
+            "BusinessUnit"
+          ],
+          "operator": "="
+        },
+        "receipt_number": {
+          "field_candidates": [
+            "ReceiptNumber",
+            "ReceiptNum"
+          ],
+          "operator": "="
+        },
+        "purchase_order_number": {
+          "field_candidates": [
+            "PurchaseOrderNumber",
+            "PurchaseOrder",
+            "DocumentNumber"
+          ],
+          "operator": "="
+        },
+        "supplier_name": {
+          "field_candidates": [
+            "Supplier",
+            "SupplierName"
+          ],
+          "operator": "="
+        }
+      }
+    }
+  ]
+}

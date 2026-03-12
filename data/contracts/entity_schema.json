@@ -1,0 +1,64 @@
+{
+  "entity_types": [
+    {
+      "name": "supplier",
+      "resolution_source": "supplier lookup API or cached alias table",
+      "ambiguity_rule": "if more than one exact or fuzzy match, return needs_clarification",
+      "default_allowed": false
+    },
+    {
+      "name": "business_unit",
+      "resolution_source": "request context, user defaults, BU lookup table",
+      "ambiguity_rule": "if no explicit or default BU exists, return needs_clarification",
+      "default_allowed": true
+    },
+    {
+      "name": "ledger",
+      "resolution_source": "request context, user defaults, ledger lookup table",
+      "ambiguity_rule": "if multiple ledgers map from alias, require clarification",
+      "default_allowed": true
+    },
+    {
+      "name": "period",
+      "resolution_source": "normalize from natural language to Oracle period/date window",
+      "ambiguity_rule": "do not invent fiscal calendar; use configured mapping",
+      "default_allowed": false
+    },
+    {
+      "name": "bank_account",
+      "resolution_source": "bank account lookup table",
+      "ambiguity_rule": "if alias maps to multiple accounts, require clarification",
+      "default_allowed": true
+    },
+    {
+      "name": "asset_book",
+      "resolution_source": "asset book lookup table",
+      "ambiguity_rule": "if missing and intent requires book, use configured default only",
+      "default_allowed": true
+    },
+    {
+      "name": "asset_number",
+      "resolution_source": "direct pattern or asset lookup API",
+      "ambiguity_rule": "if not found, return entity_not_found",
+      "default_allowed": false
+    },
+    {
+      "name": "po_number",
+      "resolution_source": "direct pattern or PO lookup API",
+      "ambiguity_rule": "if malformed or missing, return entity_not_found",
+      "default_allowed": false
+    },
+    {
+      "name": "invoice_number",
+      "resolution_source": "direct pattern or AP invoice lookup API",
+      "ambiguity_rule": "if multiple matches across suppliers, require clarification",
+      "default_allowed": false
+    },
+    {
+      "name": "account_combination",
+      "resolution_source": "GL account lookup or configured segment rules",
+      "ambiguity_rule": "do not infer missing segments unless defaulting policy explicitly allows it",
+      "default_allowed": false
+    }
+  ]
+}

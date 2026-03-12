@@ -1,0 +1,126 @@
+{
+  "plans": [
+    {
+      "plan_id": "AP_INVOICE_STATUS_LOOKUP_V1",
+      "module": "AP",
+      "intent_id": "invoice_status_lookup",
+      "allowed_endpoints": [
+        "/fscmRestApi/resources/latest/suppliers",
+        "/fscmRestApi/resources/latest/invoices"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "resource": "suppliers",
+          "purpose": "resolve supplier alias to supplier id",
+          "required_entities": [
+            "supplier"
+          ]
+        },
+        {
+          "order": 2,
+          "resource": "invoices",
+          "purpose": "list invoices filtered by supplier, period, and payment status",
+          "required_entities": [
+            "supplier",
+            "period"
+          ]
+        }
+      ],
+      "fallback_plan_id": "AP_SUPPLIER_BALANCE_SUMMARY_V1",
+      "unsupported_cases": [
+        "cross-tenant supplier alias",
+        "writeback or payment creation"
+      ]
+    },
+    {
+      "plan_id": "GL_ACCOUNT_BALANCE_LOOKUP_V1",
+      "module": "GL",
+      "intent_id": "account_balance_lookup",
+      "allowed_endpoints": [
+        "/fscmRestApi/resources/latest/accountBalances"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "resource": "accountBalances",
+          "purpose": "fetch balance by account, ledger, and period",
+          "required_entities": [
+            "account_combination",
+            "period"
+          ]
+        }
+      ],
+      "fallback_plan_id": "GL_SEGMENT_BALANCE_SUMMARY_V1",
+      "unsupported_cases": [
+        "missing fiscal period mapping"
+      ]
+    },
+    {
+      "plan_id": "CM_BANK_BALANCE_LOOKUP_V1",
+      "module": "CM",
+      "intent_id": "bank_balance_lookup",
+      "allowed_endpoints": [
+        "/fscmRestApi/resources/latest/bankAccounts"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "resource": "bankAccounts",
+          "purpose": "resolve and fetch current balance for bank account",
+          "required_entities": [
+            "bank_account"
+          ]
+        }
+      ],
+      "fallback_plan_id": "CM_CASH_POSITION_SUMMARY_V1",
+      "unsupported_cases": [
+        "historical intraday position without statement source"
+      ]
+    },
+    {
+      "plan_id": "FA_ASSET_DETAIL_LOOKUP_V1",
+      "module": "FA",
+      "intent_id": "asset_detail_lookup",
+      "allowed_endpoints": [
+        "/fscmRestApi/resources/latest/assets"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "resource": "assets",
+          "purpose": "fetch asset header, book, location, and status",
+          "required_entities": [
+            "asset_number"
+          ]
+        }
+      ],
+      "fallback_plan_id": "FA_NET_BOOK_VALUE_LOOKUP_V1",
+      "unsupported_cases": [
+        "asset not visible to caller data access set"
+      ]
+    },
+    {
+      "plan_id": "PO_PO_STATUS_LOOKUP_V1",
+      "module": "PO",
+      "intent_id": "po_status_lookup",
+      "allowed_endpoints": [
+        "/fscmRestApi/resources/latest/purchaseOrders"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "resource": "purchaseOrders",
+          "purpose": "fetch header and line status for a purchase order",
+          "required_entities": [
+            "po_number"
+          ]
+        }
+      ],
+      "fallback_plan_id": "PO_OPEN_PO_LOOKUP_V1",
+      "unsupported_cases": [
+        "receipt, invoice, and project join without configured multi-step plan"
+      ]
+    }
+  ]
+}

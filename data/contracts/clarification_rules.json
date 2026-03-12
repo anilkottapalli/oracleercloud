@@ -1,0 +1,18 @@
+{
+  "return_needs_clarification_when": [
+    "multiple suppliers, bank accounts, or ledgers match the resolved alias",
+    "required entity is missing and defaulting policy disallows inference",
+    "question spans multiple modules but no approved cross-module plan exists",
+    "response is empty but alternate period, BU, or status could materially change the answer",
+    "caller asks for latest/current and multiple valid date scopes exist"
+  ],
+  "response_contract": {
+    "status": "needs_clarification",
+    "disambiguation_options": [
+      {
+        "type": "supplier",
+        "label": "ABC Industrial Supplies"
+      }
+    ]
+  }
+}

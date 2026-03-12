@@ -1,0 +1,273 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Oracle ERP Grounded Query API",
+    "version": "2.0.0",
+    "description": "Copilot Studio target API with strict routing, defaults, provenance, and clarification handling for Oracle ERP Cloud read-only questions across GL, AP, CM, FA, and PO."
+  },
+  "host": "REPLACE_WITH_YOUR_HOST",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "api_key": {
+      "type": "apiKey",
+      "name": "x-api-key",
+      "in": "header"
+    }
+  },
+  "security": [
+    {
+      "api_key": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "operationId": "HealthCheck",
+        "responses": {
+          "200": {
+            "description": "Healthy",
+            "schema": {
+              "$ref": "#/definitions/HealthResponse"
+            }
+          }
+        }
+      }
+    },
+    "/oracle/query": {
+      "post": {
+        "summary": "Ask Oracle ERP with grounded routing",
+        "operationId": "AskOracleErpGrounded",
+        "x-ms-summary": "Ask Oracle ERP grounded",
+        "x-ms-visibility": "important",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/QueryRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Grounded answer, clarification, or unsupported result",
+            "schema": {
+              "$ref": "#/definitions/QueryResponse"
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "HealthResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "example": "ok"
+        }
+      }
+    },
+    "QueryRequest": {
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "example": "Show unpaid invoices for supplier ABC Supplies this month"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "module_hint": {
+          "type": "string",
+          "enum": [
+            "AP",
+            "GL",
+            "CM",
+            "FA",
+            "PO"
+          ]
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "user_context": {
+          "type": "object",
+          "additionalProperties": true,
+          "example": {
+            "business_unit": "US Operations",
+            "ledger": "US_PRIMARY"
+          }
+        },
+        "default_values": {
+          "type": "object",
+          "additionalProperties": true,
+          "example": {
+            "business_unit": "US Operations",
+            "ledger": "US_PRIMARY",
+            "asset_book": "CORP_BOOK"
+          }
+        },
+        "lookup_values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "example": {
+            "supplier": [
+              "ABC Supplies",
+              "Delta Office"
+            ],
+            "bank_account": [
+              "MAIN_OPERATING"
+            ]
+          }
+        },
+        "response_mode": {
+          "type": "string",
+          "enum": [
+            "concise",
+            "detailed"
+          ],
+          "default": "concise"
+        }
+      }
+    },
+    "TraceStep": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "integer"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "status_code": {
+          "type": "integer"
+        }
+      }
+    },
+    "DisambiguationOption": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "QueryResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "success",
+            "needs_clarification",
+            "unsupported",
+            "error"
+          ]
+        },
+        "answer": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string",
+          "enum": [
+            "AP",
+            "GL",
+            "CM",
+            "FA",
+            "PO"
+          ]
+        },
+        "intent_id": {
+          "type": "string"
+        },
+        "plan_id": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "format": "float"
+        },
+        "resolved_entities": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "defaults_applied": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "filters_applied": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "endpoint_calls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TraceStep"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disambiguation_options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DisambiguationOption"
+          }
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "latency_ms": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "session_id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

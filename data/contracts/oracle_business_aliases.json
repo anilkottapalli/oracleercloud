@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "defaults": {
+    "common": {
+      "onlyData": true,
+      "limit": 200
+    }
+  },
+  "modules": {
+    "GL": {
+      "period_name": [
+        "AccountingPeriod",
+        "AccountedPeriodType",
+        "PeriodName"
+      ],
+      "journal_source": [
+        "JournalSource",
+        "Source"
+      ],
+      "ledger_name": [
+        "LedgerName",
+        "Ledger"
+      ],
+      "batch_name": [
+        "BatchName"
+      ]
+    },
+    "AP": {
+      "supplier_name": [
+        "Supplier",
+        "SupplierName",
+        "SupplierNumber"
+      ],
+      "invoice_number": [
+        "InvoiceNumber"
+      ],
+      "invoice_status": [
+        "InvoiceStatus",
+        "ApprovalStatus",
+        "ValidationStatus"
+      ],
+      "business_unit": [
+        "BusinessUnit",
+        "BusinessUnitName"
+      ],
+      "effective_date": [
+        "effectiveDate"
+      ],
+      "invoice_id": [
+        "InvoiceId"
+      ]
+    },
+    "CM": {
+      "bank_account_name": [
+        "BankAccountName",
+        "AccountName"
+      ],
+      "bank_name": [
+        "BankName"
+      ],
+      "bank_branch_name": [
+        "BankBranchName"
+      ],
+      "currency_code": [
+        "CurrencyCode",
+        "Currency"
+      ],
+      "account_number": [
+        "BankAccountNumber",
+        "AccountNumber"
+      ]
+    },
+    "FA": {
+      "book_name": [
+        "Book",
+        "BookName",
+        "BookTypeCode"
+      ],
+      "asset_book": [
+        "Book",
+        "BookName",
+        "BookTypeCode"
+      ],
+      "asset_number": [
+        "AssetNumber"
+      ]
+    },
+    "PO": {
+      "business_unit": [
+        "BusinessUnit"
+      ],
+      "receipt_number": [
+        "ReceiptNumber",
+        "ReceiptNum"
+      ],
+      "purchase_order_number": [
+        "PurchaseOrderNumber",
+        "PurchaseOrder",
+        "DocumentNumber"
+      ],
+      "supplier_name": [
+        "Supplier",
+        "SupplierName"
+      ],
+      "standard_receipt_id": [
+        "StandardReceiptId"
+      ]
+    }
+  }
+}

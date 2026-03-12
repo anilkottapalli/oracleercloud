@@ -1,0 +1,24 @@
+{
+  "negative_examples": [
+    {
+      "question": "Show open invoices for customer ABC",
+      "must_not_route_to": "AP",
+      "reason": "customer invoice language belongs to AR, which is out of scope here"
+    },
+    {
+      "question": "What is the cash balance?",
+      "must_not_assume": "GL cash account",
+      "reason": "tenant may prefer CM bank balance unless configured otherwise"
+    },
+    {
+      "question": "Show book details",
+      "must_not_assume": "GL ledger",
+      "reason": "book usually refers to FA asset book in this design"
+    },
+    {
+      "question": "Approve invoice INV-10452",
+      "must_not_execute": "write action",
+      "reason": "read-only API design"
+    }
+  ]
+}

@@ -1,0 +1,1335 @@
+[
+  {
+    "id": "AP-001",
+    "module": "AP",
+    "question": "Show unpaid invoices for ABC Supplies for last month.",
+    "intent_id": "invoice_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_INVOICE_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-002",
+    "module": "AP",
+    "question": "Which invoices are on hold for ABC Supplies?",
+    "intent_id": "invoice_hold_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_LOOKUP"
+  },
+  {
+    "id": "AP-003",
+    "module": "AP",
+    "question": "Why is invoice INV-30115 on hold?",
+    "intent_id": "invoice_hold_reason",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_REASON"
+  },
+  {
+    "id": "AP-004",
+    "module": "AP",
+    "question": "Show overdue invoices for ABC Supplies by due date.",
+    "intent_id": "overdue_invoice_list",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_OVERDUE_INVOICE_LIST"
+  },
+  {
+    "id": "AP-005",
+    "module": "AP",
+    "question": "Has invoice INV-30115 been paid?",
+    "intent_id": "payment_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-006",
+    "module": "AP",
+    "question": "What invoices were paid in last month?",
+    "intent_id": "payment_history_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_PAYMENT_HISTORY_LOOKUP"
+  },
+  {
+    "id": "AP-007",
+    "module": "AP",
+    "question": "Which invoices are approved but not accounted in last month?",
+    "intent_id": "approval_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_APPROVAL_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-008",
+    "module": "AP",
+    "question": "Which invoices failed validation in last month?",
+    "intent_id": "validation_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_VALIDATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-009",
+    "module": "AP",
+    "question": "Show invoices for ABC Supplies over $100,000.",
+    "intent_id": "supplier_invoice_filter",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "amount"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_INVOICE_FILTER"
+  },
+  {
+    "id": "AP-010",
+    "module": "AP",
+    "question": "What is the unpaid balance for ABC Supplies in Corporate HQ?",
+    "intent_id": "supplier_balance_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_BALANCE_SUMMARY"
+  },
+  {
+    "id": "AP-011",
+    "module": "AP",
+    "question": "Show invoice distributions for invoice INV-30115.",
+    "intent_id": "invoice_distribution_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_DISTRIBUTION_LOOKUP"
+  },
+  {
+    "id": "AP-012",
+    "module": "AP",
+    "question": "Show payment schedules for invoice INV-30115.",
+    "intent_id": "payment_schedule_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_SCHEDULE_LOOKUP"
+  },
+  {
+    "id": "AP-013",
+    "module": "AP",
+    "question": "Show possible duplicate invoices for ABC Supplies in last month.",
+    "intent_id": "duplicate_invoice_detection",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_DUPLICATE_INVOICE_DETECTION"
+  },
+  {
+    "id": "AP-014",
+    "module": "AP",
+    "question": "Which invoices are pending approval in Corporate HQ?",
+    "intent_id": "pending_approval_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "AP-015",
+    "module": "AP",
+    "question": "Show AP aging for Corporate HQ in last month.",
+    "intent_id": "ap_aging_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_AP_AGING_SUMMARY"
+  },
+  {
+    "id": "AP-016",
+    "module": "AP",
+    "question": "Show unpaid invoices for Northwind Industrial for Q1 FY26.",
+    "intent_id": "invoice_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_INVOICE_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-017",
+    "module": "AP",
+    "question": "Which invoices are on hold for Northwind Industrial?",
+    "intent_id": "invoice_hold_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_LOOKUP"
+  },
+  {
+    "id": "AP-018",
+    "module": "AP",
+    "question": "Why is invoice INV-44210 on hold?",
+    "intent_id": "invoice_hold_reason",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_REASON"
+  },
+  {
+    "id": "AP-019",
+    "module": "AP",
+    "question": "Show overdue invoices for Northwind Industrial by due date.",
+    "intent_id": "overdue_invoice_list",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_OVERDUE_INVOICE_LIST"
+  },
+  {
+    "id": "AP-020",
+    "module": "AP",
+    "question": "Has invoice INV-44210 been paid?",
+    "intent_id": "payment_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-021",
+    "module": "AP",
+    "question": "What invoices were paid in Q1 FY26?",
+    "intent_id": "payment_history_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_PAYMENT_HISTORY_LOOKUP"
+  },
+  {
+    "id": "AP-022",
+    "module": "AP",
+    "question": "Which invoices are approved but not accounted in Q1 FY26?",
+    "intent_id": "approval_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_APPROVAL_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-023",
+    "module": "AP",
+    "question": "Which invoices failed validation in Q1 FY26?",
+    "intent_id": "validation_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_VALIDATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-024",
+    "module": "AP",
+    "question": "Show invoices for Northwind Industrial over $250,000.",
+    "intent_id": "supplier_invoice_filter",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "amount"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_INVOICE_FILTER"
+  },
+  {
+    "id": "AP-025",
+    "module": "AP",
+    "question": "What is the unpaid balance for Northwind Industrial in US Operations?",
+    "intent_id": "supplier_balance_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_BALANCE_SUMMARY"
+  },
+  {
+    "id": "AP-026",
+    "module": "AP",
+    "question": "Show invoice distributions for invoice INV-44210.",
+    "intent_id": "invoice_distribution_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_DISTRIBUTION_LOOKUP"
+  },
+  {
+    "id": "AP-027",
+    "module": "AP",
+    "question": "Show payment schedules for invoice INV-44210.",
+    "intent_id": "payment_schedule_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_SCHEDULE_LOOKUP"
+  },
+  {
+    "id": "AP-028",
+    "module": "AP",
+    "question": "Show possible duplicate invoices for Northwind Industrial in Q1 FY26.",
+    "intent_id": "duplicate_invoice_detection",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_DUPLICATE_INVOICE_DETECTION"
+  },
+  {
+    "id": "AP-029",
+    "module": "AP",
+    "question": "Which invoices are pending approval in US Operations?",
+    "intent_id": "pending_approval_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "AP-030",
+    "module": "AP",
+    "question": "Show AP aging for US Operations in Q1 FY26.",
+    "intent_id": "ap_aging_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_AP_AGING_SUMMARY"
+  },
+  {
+    "id": "AP-031",
+    "module": "AP",
+    "question": "Show unpaid invoices for Global Parts Ltd for March 2026.",
+    "intent_id": "invoice_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_INVOICE_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-032",
+    "module": "AP",
+    "question": "Which invoices are on hold for Global Parts Ltd?",
+    "intent_id": "invoice_hold_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_LOOKUP"
+  },
+  {
+    "id": "AP-033",
+    "module": "AP",
+    "question": "Why is invoice INV-55001 on hold?",
+    "intent_id": "invoice_hold_reason",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_REASON"
+  },
+  {
+    "id": "AP-034",
+    "module": "AP",
+    "question": "Show overdue invoices for Global Parts Ltd by due date.",
+    "intent_id": "overdue_invoice_list",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_OVERDUE_INVOICE_LIST"
+  },
+  {
+    "id": "AP-035",
+    "module": "AP",
+    "question": "Has invoice INV-55001 been paid?",
+    "intent_id": "payment_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-036",
+    "module": "AP",
+    "question": "What invoices were paid in March 2026?",
+    "intent_id": "payment_history_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_PAYMENT_HISTORY_LOOKUP"
+  },
+  {
+    "id": "AP-037",
+    "module": "AP",
+    "question": "Which invoices are approved but not accounted in March 2026?",
+    "intent_id": "approval_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_APPROVAL_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-038",
+    "module": "AP",
+    "question": "Which invoices failed validation in March 2026?",
+    "intent_id": "validation_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_VALIDATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-039",
+    "module": "AP",
+    "question": "Show invoices for Global Parts Ltd over $10,000.",
+    "intent_id": "supplier_invoice_filter",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "amount"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_INVOICE_FILTER"
+  },
+  {
+    "id": "AP-040",
+    "module": "AP",
+    "question": "What is the unpaid balance for Global Parts Ltd in Canada BU?",
+    "intent_id": "supplier_balance_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_BALANCE_SUMMARY"
+  },
+  {
+    "id": "AP-041",
+    "module": "AP",
+    "question": "Show invoice distributions for invoice INV-55001.",
+    "intent_id": "invoice_distribution_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_DISTRIBUTION_LOOKUP"
+  },
+  {
+    "id": "AP-042",
+    "module": "AP",
+    "question": "Show payment schedules for invoice INV-55001.",
+    "intent_id": "payment_schedule_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_SCHEDULE_LOOKUP"
+  },
+  {
+    "id": "AP-043",
+    "module": "AP",
+    "question": "Show possible duplicate invoices for Global Parts Ltd in March 2026.",
+    "intent_id": "duplicate_invoice_detection",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_DUPLICATE_INVOICE_DETECTION"
+  },
+  {
+    "id": "AP-044",
+    "module": "AP",
+    "question": "Which invoices are pending approval in Canada BU?",
+    "intent_id": "pending_approval_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "AP-045",
+    "module": "AP",
+    "question": "Show AP aging for Canada BU in March 2026.",
+    "intent_id": "ap_aging_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_AP_AGING_SUMMARY"
+  },
+  {
+    "id": "AP-046",
+    "module": "AP",
+    "question": "Show unpaid invoices for Vision Services for this week.",
+    "intent_id": "invoice_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_INVOICE_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-047",
+    "module": "AP",
+    "question": "Which invoices are on hold for Vision Services?",
+    "intent_id": "invoice_hold_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_LOOKUP"
+  },
+  {
+    "id": "AP-048",
+    "module": "AP",
+    "question": "Why is invoice INV-10452 on hold?",
+    "intent_id": "invoice_hold_reason",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_REASON"
+  },
+  {
+    "id": "AP-049",
+    "module": "AP",
+    "question": "Show overdue invoices for Vision Services by due date.",
+    "intent_id": "overdue_invoice_list",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_OVERDUE_INVOICE_LIST"
+  },
+  {
+    "id": "AP-050",
+    "module": "AP",
+    "question": "Has invoice INV-10452 been paid?",
+    "intent_id": "payment_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-051",
+    "module": "AP",
+    "question": "What invoices were paid in this week?",
+    "intent_id": "payment_history_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_PAYMENT_HISTORY_LOOKUP"
+  },
+  {
+    "id": "AP-052",
+    "module": "AP",
+    "question": "Which invoices are approved but not accounted in this week?",
+    "intent_id": "approval_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_APPROVAL_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-053",
+    "module": "AP",
+    "question": "Which invoices failed validation in this week?",
+    "intent_id": "validation_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_VALIDATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-054",
+    "module": "AP",
+    "question": "Show invoices for Vision Services over $25,000.",
+    "intent_id": "supplier_invoice_filter",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "amount"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_INVOICE_FILTER"
+  },
+  {
+    "id": "AP-055",
+    "module": "AP",
+    "question": "What is the unpaid balance for Vision Services in EMEA Shared Services?",
+    "intent_id": "supplier_balance_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_BALANCE_SUMMARY"
+  },
+  {
+    "id": "AP-056",
+    "module": "AP",
+    "question": "Show invoice distributions for invoice INV-10452.",
+    "intent_id": "invoice_distribution_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_DISTRIBUTION_LOOKUP"
+  },
+  {
+    "id": "AP-057",
+    "module": "AP",
+    "question": "Show payment schedules for invoice INV-10452.",
+    "intent_id": "payment_schedule_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_SCHEDULE_LOOKUP"
+  },
+  {
+    "id": "AP-058",
+    "module": "AP",
+    "question": "Show possible duplicate invoices for Vision Services in this week.",
+    "intent_id": "duplicate_invoice_detection",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_DUPLICATE_INVOICE_DETECTION"
+  },
+  {
+    "id": "AP-059",
+    "module": "AP",
+    "question": "Which invoices are pending approval in EMEA Shared Services?",
+    "intent_id": "pending_approval_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "AP-060",
+    "module": "AP",
+    "question": "Show AP aging for EMEA Shared Services in this week.",
+    "intent_id": "ap_aging_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_AP_AGING_SUMMARY"
+  },
+  {
+    "id": "AP-061",
+    "module": "AP",
+    "question": "Show unpaid invoices for Delta Office for this month.",
+    "intent_id": "invoice_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_INVOICE_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-062",
+    "module": "AP",
+    "question": "Which invoices are on hold for Delta Office?",
+    "intent_id": "invoice_hold_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_LOOKUP"
+  },
+  {
+    "id": "AP-063",
+    "module": "AP",
+    "question": "Why is invoice INV-20987 on hold?",
+    "intent_id": "invoice_hold_reason",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_REASON"
+  },
+  {
+    "id": "AP-064",
+    "module": "AP",
+    "question": "Show overdue invoices for Delta Office by due date.",
+    "intent_id": "overdue_invoice_list",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_OVERDUE_INVOICE_LIST"
+  },
+  {
+    "id": "AP-065",
+    "module": "AP",
+    "question": "Has invoice INV-20987 been paid?",
+    "intent_id": "payment_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-066",
+    "module": "AP",
+    "question": "What invoices were paid in this month?",
+    "intent_id": "payment_history_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_PAYMENT_HISTORY_LOOKUP"
+  },
+  {
+    "id": "AP-067",
+    "module": "AP",
+    "question": "Which invoices are approved but not accounted in this month?",
+    "intent_id": "approval_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_APPROVAL_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-068",
+    "module": "AP",
+    "question": "Which invoices failed validation in this month?",
+    "intent_id": "validation_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_VALIDATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-069",
+    "module": "AP",
+    "question": "Show invoices for Delta Office over $50,000.",
+    "intent_id": "supplier_invoice_filter",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "amount"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_INVOICE_FILTER"
+  },
+  {
+    "id": "AP-070",
+    "module": "AP",
+    "question": "What is the unpaid balance for Delta Office in Vision Operations?",
+    "intent_id": "supplier_balance_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_BALANCE_SUMMARY"
+  },
+  {
+    "id": "AP-071",
+    "module": "AP",
+    "question": "Show invoice distributions for invoice INV-20987.",
+    "intent_id": "invoice_distribution_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_DISTRIBUTION_LOOKUP"
+  },
+  {
+    "id": "AP-072",
+    "module": "AP",
+    "question": "Show payment schedules for invoice INV-20987.",
+    "intent_id": "payment_schedule_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_SCHEDULE_LOOKUP"
+  },
+  {
+    "id": "AP-073",
+    "module": "AP",
+    "question": "Show possible duplicate invoices for Delta Office in this month.",
+    "intent_id": "duplicate_invoice_detection",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_DUPLICATE_INVOICE_DETECTION"
+  },
+  {
+    "id": "AP-074",
+    "module": "AP",
+    "question": "Which invoices are pending approval in Vision Operations?",
+    "intent_id": "pending_approval_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "AP-075",
+    "module": "AP",
+    "question": "Show AP aging for Vision Operations in this month.",
+    "intent_id": "ap_aging_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_AP_AGING_SUMMARY"
+  },
+  {
+    "id": "AP-076",
+    "module": "AP",
+    "question": "Show unpaid invoices for ABC Supplies for last month.",
+    "intent_id": "invoice_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_INVOICE_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-077",
+    "module": "AP",
+    "question": "Which invoices are on hold for ABC Supplies?",
+    "intent_id": "invoice_hold_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_LOOKUP"
+  },
+  {
+    "id": "AP-078",
+    "module": "AP",
+    "question": "Why is invoice INV-30115 on hold?",
+    "intent_id": "invoice_hold_reason",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_REASON"
+  },
+  {
+    "id": "AP-079",
+    "module": "AP",
+    "question": "Show overdue invoices for ABC Supplies by due date.",
+    "intent_id": "overdue_invoice_list",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_OVERDUE_INVOICE_LIST"
+  },
+  {
+    "id": "AP-080",
+    "module": "AP",
+    "question": "Has invoice INV-30115 been paid?",
+    "intent_id": "payment_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-081",
+    "module": "AP",
+    "question": "What invoices were paid in last month?",
+    "intent_id": "payment_history_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_PAYMENT_HISTORY_LOOKUP"
+  },
+  {
+    "id": "AP-082",
+    "module": "AP",
+    "question": "Which invoices are approved but not accounted in last month?",
+    "intent_id": "approval_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_APPROVAL_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-083",
+    "module": "AP",
+    "question": "Which invoices failed validation in last month?",
+    "intent_id": "validation_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_VALIDATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-084",
+    "module": "AP",
+    "question": "Show invoices for ABC Supplies over $100,000.",
+    "intent_id": "supplier_invoice_filter",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "amount"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_INVOICE_FILTER"
+  },
+  {
+    "id": "AP-085",
+    "module": "AP",
+    "question": "What is the unpaid balance for ABC Supplies in Corporate HQ?",
+    "intent_id": "supplier_balance_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_BALANCE_SUMMARY"
+  },
+  {
+    "id": "AP-086",
+    "module": "AP",
+    "question": "Show invoice distributions for invoice INV-30115.",
+    "intent_id": "invoice_distribution_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_DISTRIBUTION_LOOKUP"
+  },
+  {
+    "id": "AP-087",
+    "module": "AP",
+    "question": "Show payment schedules for invoice INV-30115.",
+    "intent_id": "payment_schedule_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_SCHEDULE_LOOKUP"
+  },
+  {
+    "id": "AP-088",
+    "module": "AP",
+    "question": "Show possible duplicate invoices for ABC Supplies in last month.",
+    "intent_id": "duplicate_invoice_detection",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_DUPLICATE_INVOICE_DETECTION"
+  },
+  {
+    "id": "AP-089",
+    "module": "AP",
+    "question": "Which invoices are pending approval in Corporate HQ?",
+    "intent_id": "pending_approval_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "AP-090",
+    "module": "AP",
+    "question": "Show AP aging for Corporate HQ in last month.",
+    "intent_id": "ap_aging_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_AP_AGING_SUMMARY"
+  },
+  {
+    "id": "AP-091",
+    "module": "AP",
+    "question": "Show unpaid invoices for Northwind Industrial for Q1 FY26.",
+    "intent_id": "invoice_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "period"
+    ],
+    "expected_plan_family": "AP_INVOICE_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-092",
+    "module": "AP",
+    "question": "Which invoices are on hold for Northwind Industrial?",
+    "intent_id": "invoice_hold_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_LOOKUP"
+  },
+  {
+    "id": "AP-093",
+    "module": "AP",
+    "question": "Why is invoice INV-44210 on hold?",
+    "intent_id": "invoice_hold_reason",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_INVOICE_HOLD_REASON"
+  },
+  {
+    "id": "AP-094",
+    "module": "AP",
+    "question": "Show overdue invoices for Northwind Industrial by due date.",
+    "intent_id": "overdue_invoice_list",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "AP_OVERDUE_INVOICE_LIST"
+  },
+  {
+    "id": "AP-095",
+    "module": "AP",
+    "question": "Has invoice INV-44210 been paid?",
+    "intent_id": "payment_status_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "invoice"
+    ],
+    "expected_plan_family": "AP_PAYMENT_STATUS_LOOKUP"
+  },
+  {
+    "id": "AP-096",
+    "module": "AP",
+    "question": "What invoices were paid in Q1 FY26?",
+    "intent_id": "payment_history_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_PAYMENT_HISTORY_LOOKUP"
+  },
+  {
+    "id": "AP-097",
+    "module": "AP",
+    "question": "Which invoices are approved but not accounted in Q1 FY26?",
+    "intent_id": "approval_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_APPROVAL_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-098",
+    "module": "AP",
+    "question": "Which invoices failed validation in Q1 FY26?",
+    "intent_id": "validation_exception_lookup",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "AP_VALIDATION_EXCEPTION_LOOKUP"
+  },
+  {
+    "id": "AP-099",
+    "module": "AP",
+    "question": "Show invoices for Northwind Industrial over $250,000.",
+    "intent_id": "supplier_invoice_filter",
+    "business_object": "Payables Invoice",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "amount"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_INVOICE_FILTER"
+  },
+  {
+    "id": "AP-100",
+    "module": "AP",
+    "question": "What is the unpaid balance for Northwind Industrial in US Operations?",
+    "intent_id": "supplier_balance_summary",
+    "business_object": "Payables Invoice",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "AP_SUPPLIER_BALANCE_SUMMARY"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "plans": [
+    {
+      "plan_id": "GL_JOURNAL_BATCH_001",
+      "module": "GL",
+      "intent_id": "gl_journal_by_period_and_source_lookup",
+      "path": "/journalBatches",
+      "method": "GET",
+      "execution_mode": "diagnostic_first",
+      "answer_mode": "records"
+    },
+    {
+      "plan_id": "AP_INVOICE_PK_001",
+      "module": "AP",
+      "intent_id": "ap_invoice_id_lookup",
+      "path": "/invoices",
+      "method": "GET",
+      "execution_mode": "primary_key_lookup",
+      "answer_mode": "records"
+    },
+    {
+      "plan_id": "PO_STANDARD_RECEIPT_PK_001",
+      "module": "PO",
+      "intent_id": "po_standard_receipt_id_lookup",
+      "path": "/standardReceipts",
+      "method": "GET",
+      "execution_mode": "primary_key_lookup",
+      "answer_mode": "records"
+    }
+  ]
+}

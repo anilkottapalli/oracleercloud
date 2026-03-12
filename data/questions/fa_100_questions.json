@@ -1,0 +1,1337 @@
+[
+  {
+    "id": "FA-001",
+    "module": "FA",
+    "question": "Show asset details for asset number FA-100245.",
+    "intent_id": "asset_detail_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_ASSET_DETAIL_LOOKUP"
+  },
+  {
+    "id": "FA-002",
+    "module": "FA",
+    "question": "What is the depreciation amount for asset FA-100245 in last month?",
+    "intent_id": "depreciation_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_LOOKUP"
+  },
+  {
+    "id": "FA-003",
+    "module": "FA",
+    "question": "Show assets added in last month for book TAX_BOOK.",
+    "intent_id": "asset_addition_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_ADDITION_LOOKUP"
+  },
+  {
+    "id": "FA-004",
+    "module": "FA",
+    "question": "Which assets were retired in last month for book TAX_BOOK?",
+    "intent_id": "asset_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-005",
+    "module": "FA",
+    "question": "Show transferred assets in book TAX_BOOK for last month.",
+    "intent_id": "asset_transfer_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_TRANSFER_LOOKUP"
+  },
+  {
+    "id": "FA-006",
+    "module": "FA",
+    "question": "Which assets are fully depreciated in book TAX_BOOK?",
+    "intent_id": "fully_depreciated_asset_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_FULLY_DEPRECIATED_ASSET_LOOKUP"
+  },
+  {
+    "id": "FA-007",
+    "module": "FA",
+    "question": "Show CIP assets not yet capitalized in Corporate HQ.",
+    "intent_id": "cip_status_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_CIP_STATUS_LOOKUP"
+  },
+  {
+    "id": "FA-008",
+    "module": "FA",
+    "question": "What is the net book value of asset FA-100245?",
+    "intent_id": "net_book_value_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_NET_BOOK_VALUE_LOOKUP"
+  },
+  {
+    "id": "FA-009",
+    "module": "FA",
+    "question": "Show depreciation by asset category in last month for book TAX_BOOK.",
+    "intent_id": "depreciation_summary_by_category",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_SUMMARY_BY_CATEGORY"
+  },
+  {
+    "id": "FA-010",
+    "module": "FA",
+    "question": "Which assets are assigned to cost center 620?",
+    "intent_id": "asset_by_cost_center_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "cost_center"
+    ],
+    "expected_plan_family": "FA_ASSET_BY_COST_CENTER_LOOKUP"
+  },
+  {
+    "id": "FA-011",
+    "module": "FA",
+    "question": "Show asset adjustments processed in last month.",
+    "intent_id": "asset_adjustment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_ASSET_ADJUSTMENT_LOOKUP"
+  },
+  {
+    "id": "FA-012",
+    "module": "FA",
+    "question": "Which assets have impairment recorded in last month?",
+    "intent_id": "impairment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_IMPAIRMENT_LOOKUP"
+  },
+  {
+    "id": "FA-013",
+    "module": "FA",
+    "question": "Show asset book details for TAX_BOOK.",
+    "intent_id": "asset_book_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_BOOK_LOOKUP"
+  },
+  {
+    "id": "FA-014",
+    "module": "FA",
+    "question": "What assets are pending retirement approval in last month?",
+    "intent_id": "pending_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_PENDING_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-015",
+    "module": "FA",
+    "question": "Show assets with missing location or custodian in Corporate HQ.",
+    "intent_id": "asset_master_data_exception",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_ASSET_MASTER_DATA_EXCEPTION"
+  },
+  {
+    "id": "FA-016",
+    "module": "FA",
+    "question": "Show asset details for asset number FA-200112.",
+    "intent_id": "asset_detail_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_ASSET_DETAIL_LOOKUP"
+  },
+  {
+    "id": "FA-017",
+    "module": "FA",
+    "question": "What is the depreciation amount for asset FA-200112 in Q1 FY26?",
+    "intent_id": "depreciation_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_LOOKUP"
+  },
+  {
+    "id": "FA-018",
+    "module": "FA",
+    "question": "Show assets added in Q1 FY26 for book CANADA_BOOK.",
+    "intent_id": "asset_addition_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_ADDITION_LOOKUP"
+  },
+  {
+    "id": "FA-019",
+    "module": "FA",
+    "question": "Which assets were retired in Q1 FY26 for book CANADA_BOOK?",
+    "intent_id": "asset_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-020",
+    "module": "FA",
+    "question": "Show transferred assets in book CANADA_BOOK for Q1 FY26.",
+    "intent_id": "asset_transfer_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_TRANSFER_LOOKUP"
+  },
+  {
+    "id": "FA-021",
+    "module": "FA",
+    "question": "Which assets are fully depreciated in book CANADA_BOOK?",
+    "intent_id": "fully_depreciated_asset_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_FULLY_DEPRECIATED_ASSET_LOOKUP"
+  },
+  {
+    "id": "FA-022",
+    "module": "FA",
+    "question": "Show CIP assets not yet capitalized in US Operations.",
+    "intent_id": "cip_status_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_CIP_STATUS_LOOKUP"
+  },
+  {
+    "id": "FA-023",
+    "module": "FA",
+    "question": "What is the net book value of asset FA-200112?",
+    "intent_id": "net_book_value_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_NET_BOOK_VALUE_LOOKUP"
+  },
+  {
+    "id": "FA-024",
+    "module": "FA",
+    "question": "Show depreciation by asset category in Q1 FY26 for book CANADA_BOOK.",
+    "intent_id": "depreciation_summary_by_category",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_SUMMARY_BY_CATEGORY"
+  },
+  {
+    "id": "FA-025",
+    "module": "FA",
+    "question": "Which assets are assigned to cost center 700?",
+    "intent_id": "asset_by_cost_center_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "cost_center"
+    ],
+    "expected_plan_family": "FA_ASSET_BY_COST_CENTER_LOOKUP"
+  },
+  {
+    "id": "FA-026",
+    "module": "FA",
+    "question": "Show asset adjustments processed in Q1 FY26.",
+    "intent_id": "asset_adjustment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_ASSET_ADJUSTMENT_LOOKUP"
+  },
+  {
+    "id": "FA-027",
+    "module": "FA",
+    "question": "Which assets have impairment recorded in Q1 FY26?",
+    "intent_id": "impairment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_IMPAIRMENT_LOOKUP"
+  },
+  {
+    "id": "FA-028",
+    "module": "FA",
+    "question": "Show asset book details for CANADA_BOOK.",
+    "intent_id": "asset_book_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_BOOK_LOOKUP"
+  },
+  {
+    "id": "FA-029",
+    "module": "FA",
+    "question": "What assets are pending retirement approval in Q1 FY26?",
+    "intent_id": "pending_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_PENDING_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-030",
+    "module": "FA",
+    "question": "Show assets with missing location or custodian in US Operations.",
+    "intent_id": "asset_master_data_exception",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_ASSET_MASTER_DATA_EXCEPTION"
+  },
+  {
+    "id": "FA-031",
+    "module": "FA",
+    "question": "Show asset details for asset number FA-300501.",
+    "intent_id": "asset_detail_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_ASSET_DETAIL_LOOKUP"
+  },
+  {
+    "id": "FA-032",
+    "module": "FA",
+    "question": "What is the depreciation amount for asset FA-300501 in March 2026?",
+    "intent_id": "depreciation_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_LOOKUP"
+  },
+  {
+    "id": "FA-033",
+    "module": "FA",
+    "question": "Show assets added in March 2026 for book US_BOOK.",
+    "intent_id": "asset_addition_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_ADDITION_LOOKUP"
+  },
+  {
+    "id": "FA-034",
+    "module": "FA",
+    "question": "Which assets were retired in March 2026 for book US_BOOK?",
+    "intent_id": "asset_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-035",
+    "module": "FA",
+    "question": "Show transferred assets in book US_BOOK for March 2026.",
+    "intent_id": "asset_transfer_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_TRANSFER_LOOKUP"
+  },
+  {
+    "id": "FA-036",
+    "module": "FA",
+    "question": "Which assets are fully depreciated in book US_BOOK?",
+    "intent_id": "fully_depreciated_asset_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_FULLY_DEPRECIATED_ASSET_LOOKUP"
+  },
+  {
+    "id": "FA-037",
+    "module": "FA",
+    "question": "Show CIP assets not yet capitalized in Canada BU.",
+    "intent_id": "cip_status_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_CIP_STATUS_LOOKUP"
+  },
+  {
+    "id": "FA-038",
+    "module": "FA",
+    "question": "What is the net book value of asset FA-300501?",
+    "intent_id": "net_book_value_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_NET_BOOK_VALUE_LOOKUP"
+  },
+  {
+    "id": "FA-039",
+    "module": "FA",
+    "question": "Show depreciation by asset category in March 2026 for book US_BOOK.",
+    "intent_id": "depreciation_summary_by_category",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_SUMMARY_BY_CATEGORY"
+  },
+  {
+    "id": "FA-040",
+    "module": "FA",
+    "question": "Which assets are assigned to cost center 810?",
+    "intent_id": "asset_by_cost_center_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "cost_center"
+    ],
+    "expected_plan_family": "FA_ASSET_BY_COST_CENTER_LOOKUP"
+  },
+  {
+    "id": "FA-041",
+    "module": "FA",
+    "question": "Show asset adjustments processed in March 2026.",
+    "intent_id": "asset_adjustment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_ASSET_ADJUSTMENT_LOOKUP"
+  },
+  {
+    "id": "FA-042",
+    "module": "FA",
+    "question": "Which assets have impairment recorded in March 2026?",
+    "intent_id": "impairment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_IMPAIRMENT_LOOKUP"
+  },
+  {
+    "id": "FA-043",
+    "module": "FA",
+    "question": "Show asset book details for US_BOOK.",
+    "intent_id": "asset_book_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_BOOK_LOOKUP"
+  },
+  {
+    "id": "FA-044",
+    "module": "FA",
+    "question": "What assets are pending retirement approval in March 2026?",
+    "intent_id": "pending_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_PENDING_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-045",
+    "module": "FA",
+    "question": "Show assets with missing location or custodian in Canada BU.",
+    "intent_id": "asset_master_data_exception",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_ASSET_MASTER_DATA_EXCEPTION"
+  },
+  {
+    "id": "FA-046",
+    "module": "FA",
+    "question": "Show asset details for asset number FA-440090.",
+    "intent_id": "asset_detail_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_ASSET_DETAIL_LOOKUP"
+  },
+  {
+    "id": "FA-047",
+    "module": "FA",
+    "question": "What is the depreciation amount for asset FA-440090 in this week?",
+    "intent_id": "depreciation_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_LOOKUP"
+  },
+  {
+    "id": "FA-048",
+    "module": "FA",
+    "question": "Show assets added in this week for book IFRS_BOOK.",
+    "intent_id": "asset_addition_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_ADDITION_LOOKUP"
+  },
+  {
+    "id": "FA-049",
+    "module": "FA",
+    "question": "Which assets were retired in this week for book IFRS_BOOK?",
+    "intent_id": "asset_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-050",
+    "module": "FA",
+    "question": "Show transferred assets in book IFRS_BOOK for this week.",
+    "intent_id": "asset_transfer_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_TRANSFER_LOOKUP"
+  },
+  {
+    "id": "FA-051",
+    "module": "FA",
+    "question": "Which assets are fully depreciated in book IFRS_BOOK?",
+    "intent_id": "fully_depreciated_asset_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_FULLY_DEPRECIATED_ASSET_LOOKUP"
+  },
+  {
+    "id": "FA-052",
+    "module": "FA",
+    "question": "Show CIP assets not yet capitalized in EMEA Shared Services.",
+    "intent_id": "cip_status_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_CIP_STATUS_LOOKUP"
+  },
+  {
+    "id": "FA-053",
+    "module": "FA",
+    "question": "What is the net book value of asset FA-440090?",
+    "intent_id": "net_book_value_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_NET_BOOK_VALUE_LOOKUP"
+  },
+  {
+    "id": "FA-054",
+    "module": "FA",
+    "question": "Show depreciation by asset category in this week for book IFRS_BOOK.",
+    "intent_id": "depreciation_summary_by_category",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_SUMMARY_BY_CATEGORY"
+  },
+  {
+    "id": "FA-055",
+    "module": "FA",
+    "question": "Which assets are assigned to cost center 450?",
+    "intent_id": "asset_by_cost_center_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "cost_center"
+    ],
+    "expected_plan_family": "FA_ASSET_BY_COST_CENTER_LOOKUP"
+  },
+  {
+    "id": "FA-056",
+    "module": "FA",
+    "question": "Show asset adjustments processed in this week.",
+    "intent_id": "asset_adjustment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_ASSET_ADJUSTMENT_LOOKUP"
+  },
+  {
+    "id": "FA-057",
+    "module": "FA",
+    "question": "Which assets have impairment recorded in this week?",
+    "intent_id": "impairment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_IMPAIRMENT_LOOKUP"
+  },
+  {
+    "id": "FA-058",
+    "module": "FA",
+    "question": "Show asset book details for IFRS_BOOK.",
+    "intent_id": "asset_book_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_BOOK_LOOKUP"
+  },
+  {
+    "id": "FA-059",
+    "module": "FA",
+    "question": "What assets are pending retirement approval in this week?",
+    "intent_id": "pending_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_PENDING_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-060",
+    "module": "FA",
+    "question": "Show assets with missing location or custodian in EMEA Shared Services.",
+    "intent_id": "asset_master_data_exception",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_ASSET_MASTER_DATA_EXCEPTION"
+  },
+  {
+    "id": "FA-061",
+    "module": "FA",
+    "question": "Show asset details for asset number FA-550120.",
+    "intent_id": "asset_detail_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_ASSET_DETAIL_LOOKUP"
+  },
+  {
+    "id": "FA-062",
+    "module": "FA",
+    "question": "What is the depreciation amount for asset FA-550120 in this month?",
+    "intent_id": "depreciation_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_LOOKUP"
+  },
+  {
+    "id": "FA-063",
+    "module": "FA",
+    "question": "Show assets added in this month for book CORP_BOOK.",
+    "intent_id": "asset_addition_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_ADDITION_LOOKUP"
+  },
+  {
+    "id": "FA-064",
+    "module": "FA",
+    "question": "Which assets were retired in this month for book CORP_BOOK?",
+    "intent_id": "asset_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-065",
+    "module": "FA",
+    "question": "Show transferred assets in book CORP_BOOK for this month.",
+    "intent_id": "asset_transfer_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_TRANSFER_LOOKUP"
+  },
+  {
+    "id": "FA-066",
+    "module": "FA",
+    "question": "Which assets are fully depreciated in book CORP_BOOK?",
+    "intent_id": "fully_depreciated_asset_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_FULLY_DEPRECIATED_ASSET_LOOKUP"
+  },
+  {
+    "id": "FA-067",
+    "module": "FA",
+    "question": "Show CIP assets not yet capitalized in Vision Operations.",
+    "intent_id": "cip_status_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_CIP_STATUS_LOOKUP"
+  },
+  {
+    "id": "FA-068",
+    "module": "FA",
+    "question": "What is the net book value of asset FA-550120?",
+    "intent_id": "net_book_value_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_NET_BOOK_VALUE_LOOKUP"
+  },
+  {
+    "id": "FA-069",
+    "module": "FA",
+    "question": "Show depreciation by asset category in this month for book CORP_BOOK.",
+    "intent_id": "depreciation_summary_by_category",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_SUMMARY_BY_CATEGORY"
+  },
+  {
+    "id": "FA-070",
+    "module": "FA",
+    "question": "Which assets are assigned to cost center 510?",
+    "intent_id": "asset_by_cost_center_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "cost_center"
+    ],
+    "expected_plan_family": "FA_ASSET_BY_COST_CENTER_LOOKUP"
+  },
+  {
+    "id": "FA-071",
+    "module": "FA",
+    "question": "Show asset adjustments processed in this month.",
+    "intent_id": "asset_adjustment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_ASSET_ADJUSTMENT_LOOKUP"
+  },
+  {
+    "id": "FA-072",
+    "module": "FA",
+    "question": "Which assets have impairment recorded in this month?",
+    "intent_id": "impairment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_IMPAIRMENT_LOOKUP"
+  },
+  {
+    "id": "FA-073",
+    "module": "FA",
+    "question": "Show asset book details for CORP_BOOK.",
+    "intent_id": "asset_book_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_BOOK_LOOKUP"
+  },
+  {
+    "id": "FA-074",
+    "module": "FA",
+    "question": "What assets are pending retirement approval in this month?",
+    "intent_id": "pending_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_PENDING_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-075",
+    "module": "FA",
+    "question": "Show assets with missing location or custodian in Vision Operations.",
+    "intent_id": "asset_master_data_exception",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_ASSET_MASTER_DATA_EXCEPTION"
+  },
+  {
+    "id": "FA-076",
+    "module": "FA",
+    "question": "Show asset details for asset number FA-100245.",
+    "intent_id": "asset_detail_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_ASSET_DETAIL_LOOKUP"
+  },
+  {
+    "id": "FA-077",
+    "module": "FA",
+    "question": "What is the depreciation amount for asset FA-100245 in last month?",
+    "intent_id": "depreciation_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_LOOKUP"
+  },
+  {
+    "id": "FA-078",
+    "module": "FA",
+    "question": "Show assets added in last month for book TAX_BOOK.",
+    "intent_id": "asset_addition_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_ADDITION_LOOKUP"
+  },
+  {
+    "id": "FA-079",
+    "module": "FA",
+    "question": "Which assets were retired in last month for book TAX_BOOK?",
+    "intent_id": "asset_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-080",
+    "module": "FA",
+    "question": "Show transferred assets in book TAX_BOOK for last month.",
+    "intent_id": "asset_transfer_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_TRANSFER_LOOKUP"
+  },
+  {
+    "id": "FA-081",
+    "module": "FA",
+    "question": "Which assets are fully depreciated in book TAX_BOOK?",
+    "intent_id": "fully_depreciated_asset_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_FULLY_DEPRECIATED_ASSET_LOOKUP"
+  },
+  {
+    "id": "FA-082",
+    "module": "FA",
+    "question": "Show CIP assets not yet capitalized in Corporate HQ.",
+    "intent_id": "cip_status_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_CIP_STATUS_LOOKUP"
+  },
+  {
+    "id": "FA-083",
+    "module": "FA",
+    "question": "What is the net book value of asset FA-100245?",
+    "intent_id": "net_book_value_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_NET_BOOK_VALUE_LOOKUP"
+  },
+  {
+    "id": "FA-084",
+    "module": "FA",
+    "question": "Show depreciation by asset category in last month for book TAX_BOOK.",
+    "intent_id": "depreciation_summary_by_category",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_SUMMARY_BY_CATEGORY"
+  },
+  {
+    "id": "FA-085",
+    "module": "FA",
+    "question": "Which assets are assigned to cost center 620?",
+    "intent_id": "asset_by_cost_center_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "cost_center"
+    ],
+    "expected_plan_family": "FA_ASSET_BY_COST_CENTER_LOOKUP"
+  },
+  {
+    "id": "FA-086",
+    "module": "FA",
+    "question": "Show asset adjustments processed in last month.",
+    "intent_id": "asset_adjustment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_ASSET_ADJUSTMENT_LOOKUP"
+  },
+  {
+    "id": "FA-087",
+    "module": "FA",
+    "question": "Which assets have impairment recorded in last month?",
+    "intent_id": "impairment_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_IMPAIRMENT_LOOKUP"
+  },
+  {
+    "id": "FA-088",
+    "module": "FA",
+    "question": "Show asset book details for TAX_BOOK.",
+    "intent_id": "asset_book_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_BOOK_LOOKUP"
+  },
+  {
+    "id": "FA-089",
+    "module": "FA",
+    "question": "What assets are pending retirement approval in last month?",
+    "intent_id": "pending_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "FA_PENDING_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-090",
+    "module": "FA",
+    "question": "Show assets with missing location or custodian in Corporate HQ.",
+    "intent_id": "asset_master_data_exception",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_ASSET_MASTER_DATA_EXCEPTION"
+  },
+  {
+    "id": "FA-091",
+    "module": "FA",
+    "question": "Show asset details for asset number FA-200112.",
+    "intent_id": "asset_detail_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_ASSET_DETAIL_LOOKUP"
+  },
+  {
+    "id": "FA-092",
+    "module": "FA",
+    "question": "What is the depreciation amount for asset FA-200112 in Q1 FY26?",
+    "intent_id": "depreciation_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_LOOKUP"
+  },
+  {
+    "id": "FA-093",
+    "module": "FA",
+    "question": "Show assets added in Q1 FY26 for book CANADA_BOOK.",
+    "intent_id": "asset_addition_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_ADDITION_LOOKUP"
+  },
+  {
+    "id": "FA-094",
+    "module": "FA",
+    "question": "Which assets were retired in Q1 FY26 for book CANADA_BOOK?",
+    "intent_id": "asset_retirement_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_RETIREMENT_LOOKUP"
+  },
+  {
+    "id": "FA-095",
+    "module": "FA",
+    "question": "Show transferred assets in book CANADA_BOOK for Q1 FY26.",
+    "intent_id": "asset_transfer_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_ASSET_TRANSFER_LOOKUP"
+  },
+  {
+    "id": "FA-096",
+    "module": "FA",
+    "question": "Which assets are fully depreciated in book CANADA_BOOK?",
+    "intent_id": "fully_depreciated_asset_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_FULLY_DEPRECIATED_ASSET_LOOKUP"
+  },
+  {
+    "id": "FA-097",
+    "module": "FA",
+    "question": "Show CIP assets not yet capitalized in US Operations.",
+    "intent_id": "cip_status_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "FA_CIP_STATUS_LOOKUP"
+  },
+  {
+    "id": "FA-098",
+    "module": "FA",
+    "question": "What is the net book value of asset FA-200112?",
+    "intent_id": "net_book_value_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "detail",
+    "complexity": "single-step",
+    "likely_entities": [
+      "asset_number"
+    ],
+    "expected_plan_family": "FA_NET_BOOK_VALUE_LOOKUP"
+  },
+  {
+    "id": "FA-099",
+    "module": "FA",
+    "question": "Show depreciation by asset category in Q1 FY26 for book CANADA_BOOK.",
+    "intent_id": "depreciation_summary_by_category",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "asset_book"
+    ],
+    "expected_plan_family": "FA_DEPRECIATION_SUMMARY_BY_CATEGORY"
+  },
+  {
+    "id": "FA-100",
+    "module": "FA",
+    "question": "Which assets are assigned to cost center 700?",
+    "intent_id": "asset_by_cost_center_lookup",
+    "business_object": "Fixed Asset",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "cost_center"
+    ],
+    "expected_plan_family": "FA_ASSET_BY_COST_CENTER_LOOKUP"
+  }
+]

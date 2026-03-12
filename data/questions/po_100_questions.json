@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "PO-001",
+    "module": "PO",
+    "question": "Show open purchase orders for ABC Supplies in Corporate HQ.",
+    "intent_id": "open_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OPEN_PO_LOOKUP"
+  },
+  {
+    "id": "PO-002",
+    "module": "PO",
+    "question": "What is the status of PO 4500012788?",
+    "intent_id": "po_status_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_STATUS_LOOKUP"
+  },
+  {
+    "id": "PO-003",
+    "module": "PO",
+    "question": "Which purchase orders were approved in last month?",
+    "intent_id": "po_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-004",
+    "module": "PO",
+    "question": "Show POs created in last month for Corporate HQ.",
+    "intent_id": "po_creation_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_PO_CREATION_LOOKUP"
+  },
+  {
+    "id": "PO-005",
+    "module": "PO",
+    "question": "Which POs are pending approval for buyer Liam Wong?",
+    "intent_id": "po_pending_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "buyer"
+    ],
+    "expected_plan_family": "PO_PO_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-006",
+    "module": "PO",
+    "question": "Show PO lines for PO 4500012788.",
+    "intent_id": "po_line_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_LINE_LOOKUP"
+  },
+  {
+    "id": "PO-007",
+    "module": "PO",
+    "question": "Which POs are closed for receiving but still open for invoicing in last month?",
+    "intent_id": "po_close_status_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_CLOSE_STATUS_EXCEPTION"
+  },
+  {
+    "id": "PO-008",
+    "module": "PO",
+    "question": "Show partially received purchase orders for ABC Supplies.",
+    "intent_id": "partial_receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "PO_PARTIAL_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-009",
+    "module": "PO",
+    "question": "Which PO lines are overdue for delivery in Corporate HQ?",
+    "intent_id": "overdue_delivery_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OVERDUE_DELIVERY_LOOKUP"
+  },
+  {
+    "id": "PO-010",
+    "module": "PO",
+    "question": "Show receipts against PO 4500012788.",
+    "intent_id": "receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-011",
+    "module": "PO",
+    "question": "Which purchase orders have no receipts yet in last month?",
+    "intent_id": "no_receipt_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_NO_RECEIPT_PO_LOOKUP"
+  },
+  {
+    "id": "PO-012",
+    "module": "PO",
+    "question": "Show blanket purchase agreements expiring in last month.",
+    "intent_id": "blanket_agreement_expiry_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_BLANKET_AGREEMENT_EXPIRY_LOOKUP"
+  },
+  {
+    "id": "PO-013",
+    "module": "PO",
+    "question": "Which POs were cancelled in last month?",
+    "intent_id": "cancelled_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_CANCELLED_PO_LOOKUP"
+  },
+  {
+    "id": "PO-014",
+    "module": "PO",
+    "question": "Show change orders processed for PO 4500012788.",
+    "intent_id": "po_change_order_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_CHANGE_ORDER_LOOKUP"
+  },
+  {
+    "id": "PO-015",
+    "module": "PO",
+    "question": "Which purchase orders have receipt or invoice matching issues in last month?",
+    "intent_id": "po_matching_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_MATCHING_EXCEPTION"
+  },
+  {
+    "id": "PO-016",
+    "module": "PO",
+    "question": "Show open purchase orders for Northwind Industrial in US Operations.",
+    "intent_id": "open_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OPEN_PO_LOOKUP"
+  },
+  {
+    "id": "PO-017",
+    "module": "PO",
+    "question": "What is the status of PO 4500012999?",
+    "intent_id": "po_status_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_STATUS_LOOKUP"
+  },
+  {
+    "id": "PO-018",
+    "module": "PO",
+    "question": "Which purchase orders were approved in Q1 FY26?",
+    "intent_id": "po_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-019",
+    "module": "PO",
+    "question": "Show POs created in Q1 FY26 for US Operations.",
+    "intent_id": "po_creation_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_PO_CREATION_LOOKUP"
+  },
+  {
+    "id": "PO-020",
+    "module": "PO",
+    "question": "Which POs are pending approval for buyer Jane Doe?",
+    "intent_id": "po_pending_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "buyer"
+    ],
+    "expected_plan_family": "PO_PO_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-021",
+    "module": "PO",
+    "question": "Show PO lines for PO 4500012999.",
+    "intent_id": "po_line_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_LINE_LOOKUP"
+  },
+  {
+    "id": "PO-022",
+    "module": "PO",
+    "question": "Which POs are closed for receiving but still open for invoicing in Q1 FY26?",
+    "intent_id": "po_close_status_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_CLOSE_STATUS_EXCEPTION"
+  },
+  {
+    "id": "PO-023",
+    "module": "PO",
+    "question": "Show partially received purchase orders for Northwind Industrial.",
+    "intent_id": "partial_receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "PO_PARTIAL_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-024",
+    "module": "PO",
+    "question": "Which PO lines are overdue for delivery in US Operations?",
+    "intent_id": "overdue_delivery_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OVERDUE_DELIVERY_LOOKUP"
+  },
+  {
+    "id": "PO-025",
+    "module": "PO",
+    "question": "Show receipts against PO 4500012999.",
+    "intent_id": "receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-026",
+    "module": "PO",
+    "question": "Which purchase orders have no receipts yet in Q1 FY26?",
+    "intent_id": "no_receipt_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_NO_RECEIPT_PO_LOOKUP"
+  },
+  {
+    "id": "PO-027",
+    "module": "PO",
+    "question": "Show blanket purchase agreements expiring in Q1 FY26.",
+    "intent_id": "blanket_agreement_expiry_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_BLANKET_AGREEMENT_EXPIRY_LOOKUP"
+  },
+  {
+    "id": "PO-028",
+    "module": "PO",
+    "question": "Which POs were cancelled in Q1 FY26?",
+    "intent_id": "cancelled_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_CANCELLED_PO_LOOKUP"
+  },
+  {
+    "id": "PO-029",
+    "module": "PO",
+    "question": "Show change orders processed for PO 4500012999.",
+    "intent_id": "po_change_order_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_CHANGE_ORDER_LOOKUP"
+  },
+  {
+    "id": "PO-030",
+    "module": "PO",
+    "question": "Which purchase orders have receipt or invoice matching issues in Q1 FY26?",
+    "intent_id": "po_matching_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_MATCHING_EXCEPTION"
+  },
+  {
+    "id": "PO-031",
+    "module": "PO",
+    "question": "Show open purchase orders for Global Parts Ltd in Canada BU.",
+    "intent_id": "open_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OPEN_PO_LOOKUP"
+  },
+  {
+    "id": "PO-032",
+    "module": "PO",
+    "question": "What is the status of PO 4500012345?",
+    "intent_id": "po_status_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_STATUS_LOOKUP"
+  },
+  {
+    "id": "PO-033",
+    "module": "PO",
+    "question": "Which purchase orders were approved in March 2026?",
+    "intent_id": "po_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-034",
+    "module": "PO",
+    "question": "Show POs created in March 2026 for Canada BU.",
+    "intent_id": "po_creation_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_PO_CREATION_LOOKUP"
+  },
+  {
+    "id": "PO-035",
+    "module": "PO",
+    "question": "Which POs are pending approval for buyer Alex Kim?",
+    "intent_id": "po_pending_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "buyer"
+    ],
+    "expected_plan_family": "PO_PO_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-036",
+    "module": "PO",
+    "question": "Show PO lines for PO 4500012345.",
+    "intent_id": "po_line_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_LINE_LOOKUP"
+  },
+  {
+    "id": "PO-037",
+    "module": "PO",
+    "question": "Which POs are closed for receiving but still open for invoicing in March 2026?",
+    "intent_id": "po_close_status_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_CLOSE_STATUS_EXCEPTION"
+  },
+  {
+    "id": "PO-038",
+    "module": "PO",
+    "question": "Show partially received purchase orders for Global Parts Ltd.",
+    "intent_id": "partial_receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "PO_PARTIAL_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-039",
+    "module": "PO",
+    "question": "Which PO lines are overdue for delivery in Canada BU?",
+    "intent_id": "overdue_delivery_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OVERDUE_DELIVERY_LOOKUP"
+  },
+  {
+    "id": "PO-040",
+    "module": "PO",
+    "question": "Show receipts against PO 4500012345.",
+    "intent_id": "receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-041",
+    "module": "PO",
+    "question": "Which purchase orders have no receipts yet in March 2026?",
+    "intent_id": "no_receipt_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_NO_RECEIPT_PO_LOOKUP"
+  },
+  {
+    "id": "PO-042",
+    "module": "PO",
+    "question": "Show blanket purchase agreements expiring in March 2026.",
+    "intent_id": "blanket_agreement_expiry_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_BLANKET_AGREEMENT_EXPIRY_LOOKUP"
+  },
+  {
+    "id": "PO-043",
+    "module": "PO",
+    "question": "Which POs were cancelled in March 2026?",
+    "intent_id": "cancelled_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_CANCELLED_PO_LOOKUP"
+  },
+  {
+    "id": "PO-044",
+    "module": "PO",
+    "question": "Show change orders processed for PO 4500012345.",
+    "intent_id": "po_change_order_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_CHANGE_ORDER_LOOKUP"
+  },
+  {
+    "id": "PO-045",
+    "module": "PO",
+    "question": "Which purchase orders have receipt or invoice matching issues in March 2026?",
+    "intent_id": "po_matching_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_MATCHING_EXCEPTION"
+  },
+  {
+    "id": "PO-046",
+    "module": "PO",
+    "question": "Show open purchase orders for Vision Services in EMEA Shared Services.",
+    "intent_id": "open_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OPEN_PO_LOOKUP"
+  },
+  {
+    "id": "PO-047",
+    "module": "PO",
+    "question": "What is the status of PO 4500012455?",
+    "intent_id": "po_status_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_STATUS_LOOKUP"
+  },
+  {
+    "id": "PO-048",
+    "module": "PO",
+    "question": "Which purchase orders were approved in this week?",
+    "intent_id": "po_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-049",
+    "module": "PO",
+    "question": "Show POs created in this week for EMEA Shared Services.",
+    "intent_id": "po_creation_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_PO_CREATION_LOOKUP"
+  },
+  {
+    "id": "PO-050",
+    "module": "PO",
+    "question": "Which POs are pending approval for buyer Sam Rivera?",
+    "intent_id": "po_pending_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "buyer"
+    ],
+    "expected_plan_family": "PO_PO_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-051",
+    "module": "PO",
+    "question": "Show PO lines for PO 4500012455.",
+    "intent_id": "po_line_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_LINE_LOOKUP"
+  },
+  {
+    "id": "PO-052",
+    "module": "PO",
+    "question": "Which POs are closed for receiving but still open for invoicing in this week?",
+    "intent_id": "po_close_status_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_CLOSE_STATUS_EXCEPTION"
+  },
+  {
+    "id": "PO-053",
+    "module": "PO",
+    "question": "Show partially received purchase orders for Vision Services.",
+    "intent_id": "partial_receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "PO_PARTIAL_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-054",
+    "module": "PO",
+    "question": "Which PO lines are overdue for delivery in EMEA Shared Services?",
+    "intent_id": "overdue_delivery_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OVERDUE_DELIVERY_LOOKUP"
+  },
+  {
+    "id": "PO-055",
+    "module": "PO",
+    "question": "Show receipts against PO 4500012455.",
+    "intent_id": "receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-056",
+    "module": "PO",
+    "question": "Which purchase orders have no receipts yet in this week?",
+    "intent_id": "no_receipt_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_NO_RECEIPT_PO_LOOKUP"
+  },
+  {
+    "id": "PO-057",
+    "module": "PO",
+    "question": "Show blanket purchase agreements expiring in this week.",
+    "intent_id": "blanket_agreement_expiry_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_BLANKET_AGREEMENT_EXPIRY_LOOKUP"
+  },
+  {
+    "id": "PO-058",
+    "module": "PO",
+    "question": "Which POs were cancelled in this week?",
+    "intent_id": "cancelled_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_CANCELLED_PO_LOOKUP"
+  },
+  {
+    "id": "PO-059",
+    "module": "PO",
+    "question": "Show change orders processed for PO 4500012455.",
+    "intent_id": "po_change_order_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_CHANGE_ORDER_LOOKUP"
+  },
+  {
+    "id": "PO-060",
+    "module": "PO",
+    "question": "Which purchase orders have receipt or invoice matching issues in this week?",
+    "intent_id": "po_matching_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_MATCHING_EXCEPTION"
+  },
+  {
+    "id": "PO-061",
+    "module": "PO",
+    "question": "Show open purchase orders for Delta Office in Vision Operations.",
+    "intent_id": "open_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OPEN_PO_LOOKUP"
+  },
+  {
+    "id": "PO-062",
+    "module": "PO",
+    "question": "What is the status of PO 4500012666?",
+    "intent_id": "po_status_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_STATUS_LOOKUP"
+  },
+  {
+    "id": "PO-063",
+    "module": "PO",
+    "question": "Which purchase orders were approved in this month?",
+    "intent_id": "po_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-064",
+    "module": "PO",
+    "question": "Show POs created in this month for Vision Operations.",
+    "intent_id": "po_creation_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_PO_CREATION_LOOKUP"
+  },
+  {
+    "id": "PO-065",
+    "module": "PO",
+    "question": "Which POs are pending approval for buyer Mina Shah?",
+    "intent_id": "po_pending_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "buyer"
+    ],
+    "expected_plan_family": "PO_PO_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-066",
+    "module": "PO",
+    "question": "Show PO lines for PO 4500012666.",
+    "intent_id": "po_line_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_LINE_LOOKUP"
+  },
+  {
+    "id": "PO-067",
+    "module": "PO",
+    "question": "Which POs are closed for receiving but still open for invoicing in this month?",
+    "intent_id": "po_close_status_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_CLOSE_STATUS_EXCEPTION"
+  },
+  {
+    "id": "PO-068",
+    "module": "PO",
+    "question": "Show partially received purchase orders for Delta Office.",
+    "intent_id": "partial_receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "PO_PARTIAL_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-069",
+    "module": "PO",
+    "question": "Which PO lines are overdue for delivery in Vision Operations?",
+    "intent_id": "overdue_delivery_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OVERDUE_DELIVERY_LOOKUP"
+  },
+  {
+    "id": "PO-070",
+    "module": "PO",
+    "question": "Show receipts against PO 4500012666.",
+    "intent_id": "receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-071",
+    "module": "PO",
+    "question": "Which purchase orders have no receipts yet in this month?",
+    "intent_id": "no_receipt_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_NO_RECEIPT_PO_LOOKUP"
+  },
+  {
+    "id": "PO-072",
+    "module": "PO",
+    "question": "Show blanket purchase agreements expiring in this month.",
+    "intent_id": "blanket_agreement_expiry_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_BLANKET_AGREEMENT_EXPIRY_LOOKUP"
+  },
+  {
+    "id": "PO-073",
+    "module": "PO",
+    "question": "Which POs were cancelled in this month?",
+    "intent_id": "cancelled_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_CANCELLED_PO_LOOKUP"
+  },
+  {
+    "id": "PO-074",
+    "module": "PO",
+    "question": "Show change orders processed for PO 4500012666.",
+    "intent_id": "po_change_order_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_CHANGE_ORDER_LOOKUP"
+  },
+  {
+    "id": "PO-075",
+    "module": "PO",
+    "question": "Which purchase orders have receipt or invoice matching issues in this month?",
+    "intent_id": "po_matching_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_MATCHING_EXCEPTION"
+  },
+  {
+    "id": "PO-076",
+    "module": "PO",
+    "question": "Show open purchase orders for ABC Supplies in Corporate HQ.",
+    "intent_id": "open_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OPEN_PO_LOOKUP"
+  },
+  {
+    "id": "PO-077",
+    "module": "PO",
+    "question": "What is the status of PO 4500012788?",
+    "intent_id": "po_status_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_STATUS_LOOKUP"
+  },
+  {
+    "id": "PO-078",
+    "module": "PO",
+    "question": "Which purchase orders were approved in last month?",
+    "intent_id": "po_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-079",
+    "module": "PO",
+    "question": "Show POs created in last month for Corporate HQ.",
+    "intent_id": "po_creation_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_PO_CREATION_LOOKUP"
+  },
+  {
+    "id": "PO-080",
+    "module": "PO",
+    "question": "Which POs are pending approval for buyer Liam Wong?",
+    "intent_id": "po_pending_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "buyer"
+    ],
+    "expected_plan_family": "PO_PO_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-081",
+    "module": "PO",
+    "question": "Show PO lines for PO 4500012788.",
+    "intent_id": "po_line_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_LINE_LOOKUP"
+  },
+  {
+    "id": "PO-082",
+    "module": "PO",
+    "question": "Which POs are closed for receiving but still open for invoicing in last month?",
+    "intent_id": "po_close_status_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_CLOSE_STATUS_EXCEPTION"
+  },
+  {
+    "id": "PO-083",
+    "module": "PO",
+    "question": "Show partially received purchase orders for ABC Supplies.",
+    "intent_id": "partial_receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "PO_PARTIAL_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-084",
+    "module": "PO",
+    "question": "Which PO lines are overdue for delivery in Corporate HQ?",
+    "intent_id": "overdue_delivery_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OVERDUE_DELIVERY_LOOKUP"
+  },
+  {
+    "id": "PO-085",
+    "module": "PO",
+    "question": "Show receipts against PO 4500012788.",
+    "intent_id": "receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-086",
+    "module": "PO",
+    "question": "Which purchase orders have no receipts yet in last month?",
+    "intent_id": "no_receipt_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_NO_RECEIPT_PO_LOOKUP"
+  },
+  {
+    "id": "PO-087",
+    "module": "PO",
+    "question": "Show blanket purchase agreements expiring in last month.",
+    "intent_id": "blanket_agreement_expiry_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_BLANKET_AGREEMENT_EXPIRY_LOOKUP"
+  },
+  {
+    "id": "PO-088",
+    "module": "PO",
+    "question": "Which POs were cancelled in last month?",
+    "intent_id": "cancelled_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_CANCELLED_PO_LOOKUP"
+  },
+  {
+    "id": "PO-089",
+    "module": "PO",
+    "question": "Show change orders processed for PO 4500012788.",
+    "intent_id": "po_change_order_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_CHANGE_ORDER_LOOKUP"
+  },
+  {
+    "id": "PO-090",
+    "module": "PO",
+    "question": "Which purchase orders have receipt or invoice matching issues in last month?",
+    "intent_id": "po_matching_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_MATCHING_EXCEPTION"
+  },
+  {
+    "id": "PO-091",
+    "module": "PO",
+    "question": "Show open purchase orders for Northwind Industrial in US Operations.",
+    "intent_id": "open_po_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OPEN_PO_LOOKUP"
+  },
+  {
+    "id": "PO-092",
+    "module": "PO",
+    "question": "What is the status of PO 4500012999?",
+    "intent_id": "po_status_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "detail",
+    "complexity": "multi-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_STATUS_LOOKUP"
+  },
+  {
+    "id": "PO-093",
+    "module": "PO",
+    "question": "Which purchase orders were approved in Q1 FY26?",
+    "intent_id": "po_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-094",
+    "module": "PO",
+    "question": "Show POs created in Q1 FY26 for US Operations.",
+    "intent_id": "po_creation_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period",
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_PO_CREATION_LOOKUP"
+  },
+  {
+    "id": "PO-095",
+    "module": "PO",
+    "question": "Which POs are pending approval for buyer Jane Doe?",
+    "intent_id": "po_pending_approval_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "buyer"
+    ],
+    "expected_plan_family": "PO_PO_PENDING_APPROVAL_LOOKUP"
+  },
+  {
+    "id": "PO-096",
+    "module": "PO",
+    "question": "Show PO lines for PO 4500012999.",
+    "intent_id": "po_line_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_PO_LINE_LOOKUP"
+  },
+  {
+    "id": "PO-097",
+    "module": "PO",
+    "question": "Which POs are closed for receiving but still open for invoicing in Q1 FY26?",
+    "intent_id": "po_close_status_exception",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "period"
+    ],
+    "expected_plan_family": "PO_PO_CLOSE_STATUS_EXCEPTION"
+  },
+  {
+    "id": "PO-098",
+    "module": "PO",
+    "question": "Show partially received purchase orders for Northwind Industrial.",
+    "intent_id": "partial_receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "supplier"
+    ],
+    "expected_plan_family": "PO_PARTIAL_RECEIPT_LOOKUP"
+  },
+  {
+    "id": "PO-099",
+    "module": "PO",
+    "question": "Which PO lines are overdue for delivery in US Operations?",
+    "intent_id": "overdue_delivery_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "business_unit"
+    ],
+    "expected_plan_family": "PO_OVERDUE_DELIVERY_LOOKUP"
+  },
+  {
+    "id": "PO-100",
+    "module": "PO",
+    "question": "Show receipts against PO 4500012999.",
+    "intent_id": "receipt_lookup",
+    "business_object": "Purchase Order",
+    "answer_type": "list",
+    "complexity": "single-step",
+    "likely_entities": [
+      "po_number"
+    ],
+    "expected_plan_family": "PO_RECEIPT_LOOKUP"
+  }
+]

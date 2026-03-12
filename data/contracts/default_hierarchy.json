@@ -1,0 +1,36 @@
+{
+  "precedence": [
+    "request_payload",
+    "session_context",
+    "user_profile",
+    "module_default",
+    "no_default"
+  ],
+  "rules": [
+    {
+      "field": "business_unit",
+      "allow_default": true,
+      "notes": "Prefer explicit request, then session, then user default."
+    },
+    {
+      "field": "ledger",
+      "allow_default": true,
+      "notes": "Allowed only for GL intents and only when exactly one ledger default exists."
+    },
+    {
+      "field": "asset_book",
+      "allow_default": true,
+      "notes": "Allowed for FA intents when user has a configured default book."
+    },
+    {
+      "field": "supplier",
+      "allow_default": false,
+      "notes": "Never infer supplier unless explicitly present or resolved from conversational state."
+    },
+    {
+      "field": "period",
+      "allow_default": false,
+      "notes": "Relative dates may be normalized, but fiscal period cannot be invented without config."
+    }
+  ]
+}
