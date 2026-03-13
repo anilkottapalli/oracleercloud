@@ -548,7 +548,9 @@ class OracleAgentRuntime:
 
         safe_q_parts: List[str] = []
         if resolved.get("period_name"):
-            safe_q_parts.append(f"AccountedPeriodType='{str(resolved['period_name']).replace("'", "''")}'")
+            safe_q_parts.append(
+                f"AccountedPeriodType='{str(resolved['period_name']).replace(chr(39), chr(39) * 2)}'"
+            )
         if safe_q_parts:
             safe_q_params = {
                 "onlyData": True,

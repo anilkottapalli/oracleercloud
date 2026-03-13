@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Dict, List
 
 from app.catalog.models import CatalogSearchResult, EndpointCandidate
+from app.config import load_config
 
 
 class OracleCatalog:
@@ -47,3 +48,16 @@ class OracleCatalog:
             candidates.sort(key=lambda c: (c.module, c.path))
 
         return CatalogSearchResult(query=query, candidates=candidates[:limit])
+
+
+def search_catalog(
+    query: str,
+    module_hint: str | None = None,
+    limit: int = 8,
+    seed_json_path: str | None = None,
+) -> dict:
+    """Function-tool wrapper for endpoint discovery used by the ReAct loop."""
+    config = load_config()
+    catalog = OracleCatalog(seed_json_path or config.paths.oracle_catalog_json)
+    result = catalog.search(query=query, module_hint=module_hint, limit=limit)
+    return result.model_dump()

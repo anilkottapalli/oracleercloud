@@ -4,7 +4,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-from app.config import OracleConfig
+from app.config import OracleConfig, load_config
 from app.tools.oracle_auth import build_oracle_headers
 
 
@@ -106,3 +106,19 @@ class OracleRestClient:
                 "message": f"Oracle returned HTTP {response.status_code}.",
             }
         return result
+
+
+def execute_oracle_rest(path: str, q: str | None = None) -> Dict[str, Any]:
+    """Function-tool wrapper for GET requests to Oracle ERP REST endpoints."""
+    config = load_config()
+    client = OracleRestClient(config.oracle)
+    params = {"q": q} if q else None
+    response = client.call(method="GET", path=path, params=params)
+    payload = response.get("payload")
+    if isinstance(payload, dict):
+        items = payload.get("items")
+        if isinstance(items, list):
+            return {"items": items, "status_code": response.get("status_code"), "url": response.get("url")}
+    if response.get("error"):
+        return {"error": response["error"], "status_code": response.get("status_code"), "url": response.get("url")}
+    return {"items": [], "status_code": response.get("status_code"), "url": response.get("url")}
